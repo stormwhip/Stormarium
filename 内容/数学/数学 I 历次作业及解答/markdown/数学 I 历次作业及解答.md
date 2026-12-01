@@ -355,3 +355,58 @@ I&=\int\frac{\dfrac{2\,du}{1+u^2}}
 =\ln\left|\tan\frac x2+1\right|+C}.
 \end{aligned}
 $$
+
+---
+
+21. 连续函数 $f(x)$ 在区间 $[-3,-2]$、$[2,3]$ 上的图形分别是直径为 $1$ 的上、下半圆周，在区间 $[-2,0]$、$[0,2]$ 上的图形分别是直径为 $2$ 的下、上半圆周。设 $F(x)=\int_0^x f(t)\,dt$，则下列结论正确的是
+
+A. $F(3)=-\frac34F(-2)$。　B. $F(3)=\frac54F(2)$。
+
+C. $F(-3)=\frac34F(2)$。　D. $F(-3)=-\frac54F(-2)$。
+
+由半圆面积及积分方向，得
+
+$$
+F(2)=\frac{\pi}{2},\qquad F(-2)=\frac{\pi}{2},\qquad
+F(-3)=F(-2)-\frac{\pi}{8}=\frac{3\pi}{8}.
+$$
+
+因此 $F(-3)=\frac34F(2)$，选 $\boxed{\mathrm C}$。
+
+---
+
+22. 设 $f(x)$ 连续，且 $\displaystyle\lim_{x\to+\infty}f(x)=1$，求极限 $\displaystyle\lim_{x\to+\infty}\int_x^{x+2}t\sin\left(\frac3t\right)f(t)\,dt$。
+
+由积分中值定理，存在 $\xi\in(x,x+2)$，使
+
+$$
+\int_x^{x+2}t\sin\left(\frac3t\right)f(t)\,dt
+=2\xi\sin\left(\frac3\xi\right)f(\xi).
+$$
+
+当 $x\to+\infty$ 时，$\xi\to+\infty$，故 $\xi\sin(3/\xi)\to3$，$f(\xi)\to1$。因此原极限为 $\boxed{6}$。
+
+---
+
+23. 求极限 $\displaystyle\lim_{n\to\infty}\left[\left(1+\frac{1^2}{n^2}\right)\left(1+\frac{2^2}{n^2}\right)\cdots\left(1+\frac{n^2}{n^2}\right)\right]^{1/n}$。
+
+记括号内乘积的 $1/n$ 次方为 $a_n$，取对数并利用定积分的定义，得
+
+$$
+\ln a_n=\frac1n\sum_{k=1}^n\ln\left(1+\frac{k^2}{n^2}\right)
+\longrightarrow\int_0^1\ln(1+x^2)\,dx.
+$$
+
+分部积分可得
+
+$$
+\begin{aligned}
+\int_0^1\ln(1+x^2)\,dx
+&=\left[x\ln(1+x^2)\right]_0^1
+-2\int_0^1\frac{x^2}{1+x^2}\,dx\\
+&=\ln2-2\left[x-\arctan x\right]_0^1
+=\ln2-2+\frac{\pi}{2}.
+\end{aligned}
+$$
+
+因此原极限为 $\boxed{2e^{\frac{\pi}{2}-2}}$。
