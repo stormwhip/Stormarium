@@ -1,0 +1,26 @@
+name: Build homework PDF
+on:
+  push:
+    branches: [build/homework-pdf-20261201]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LaTeX
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq texlive-xetex texlive-lang-chinese
+      - name: Compile
+        shell: bash
+        run: |
+          mkdir -p output
+          cp "内容/数学/数学 I 历次作业及解答/latex/main.tex" output/main.tex
+          sed -i 's/fontset=windows/fontset=fandol/g; s/{KaiTi}/{FandolKai-Regular}/g; s/{SimSun}/{FandolSong-Regular}/g' output/main.tex
+          cd output
+          xelatex -interaction=nonstopmode -halt-on-error main.tex
+          mv main.pdf homework.pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: homework-pdf
+          path: output/homework.pdf
