@@ -16,7 +16,7 @@ jobs:
         run: |
           mkdir -p output
           cp "内容/数学/数学 I 历次作业及解答/latex/main.tex" output/main.tex
-          sed -i 's/fontset=windows/fontset=fandol/g; s/{KaiTi}/{FandolKai-Regular}/g; s/{SimSun}/{FandolSong-Regular}/g' output/main.tex
+          sed -i 's/fontset=windows/fontset=fandol/g; s/{KaiTi}/{FandolKai-Regular.otf}/g; s/{SimSun}/{FandolSong-Regular.otf}/g' output/main.tex
           cd output
           xelatex -interaction=nonstopmode -halt-on-error main.tex
           mv main.pdf homework.pdf
