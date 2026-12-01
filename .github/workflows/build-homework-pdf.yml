@@ -2,8 +2,9 @@ name: Build homework PDF
 on:
   push:
     branches: [build/homework-pdf-20261201]
+    paths: [.github/workflows/build-homework-pdf.yml]
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,6 +21,13 @@ jobs:
           cd output
           xelatex -interaction=nonstopmode -halt-on-error main.tex
           mv main.pdf homework.pdf
+      - name: Save compiled PDF
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -f output/homework.pdf
+          git commit -m "Store compiled homework PDF"
+          git push
       - uses: actions/upload-artifact@v4
         with:
           name: homework-pdf
