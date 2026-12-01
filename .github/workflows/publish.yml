@@ -189,16 +189,30 @@ jobs:
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
           chmod 600 "$HOME/.ssh/known_hosts"
           port="${DEPLOY_PORT:-22}"
-          actual=$(ssh -i "$HOME/.ssh/stormarium_deploy_key" -p "$port" \
-            -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
-            -o ConnectTimeout=20 -o ServerAliveInterval=30 -o ServerAliveCountMax=2 \
-            "$DEPLOY_USER@$DEPLOY_HOST" deploy)
-          printf '%s\n' "$actual"
-          if ! grep -Fxq "STORMARIUM_DEPLOYED_SHA=$GITHUB_SHA" <<< "$actual"; then
-            echo '::error::服务器部署版本与此次提交不一致'
-            exit 1
-          fi
-          echo "部署已验证：$GITHUB_SHA"
+          # Release API 和服务器定时同步可能短暂返回上一个版本。
+          # 重试同一个受限命令；只有服务器返回本次完整 SHA 才算成功。
+          max_attempts=10
+          for ((attempt=1; attempt<=max_attempts; attempt++)); do
+            echo "部署检查 $attempt/$max_attempts：目标 $GITHUB_SHA"
+            if actual=$(ssh -i "$HOME/.ssh/stormarium_deploy_key" -p "$port" \
+              -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+              -o ConnectTimeout=20 -o ServerAliveInterval=30 -o ServerAliveCountMax=2 \
+              "$DEPLOY_USER@$DEPLOY_HOST" deploy); then
+              printf '%s\n' "$actual"
+              if grep -Fxq "STORMARIUM_DEPLOYED_SHA=$GITHUB_SHA" <<< "$actual"; then
+                echo "部署已验证：$GITHUB_SHA"
+                exit 0
+              fi
+              echo "::warning::服务器尚未部署目标提交 $GITHUB_SHA"
+            else
+              echo "::warning::同步命令失败，将重试"
+            fi
+            if (( attempt < max_attempts )); then
+              sleep 30
+            fi
+          done
+          echo "::error::服务器部署版本与此次提交不一致，已耗尽重试次数；目标 $GITHUB_SHA"
+          exit 1
 
       - name: 核查嵌套错误路径是否显示自定义 404
         continue-on-error: true
