@@ -1,0 +1,25 @@
+name: Compile math homework
+on:
+  push:
+    branches: [codex/compile-math-homework]
+permissions:
+  contents: read
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y texlive-xetex texlive-lang-chinese
+      - name: Compile
+        shell: bash
+        run: |
+          cp '内容/数学/数学 I 历次作业及解答/latex/main.tex' /tmp/main.tex
+          sed -i 's/fontset=windows/fontset=fandol/; s/{KaiTi}/{FandolKai-Regular}/g; s/{SimSun}/{FandolSong-Regular}/g' /tmp/main.tex
+          cd /tmp
+          xelatex -interaction=nonstopmode -halt-on-error main.tex
+          cp main.pdf "$GITHUB_WORKSPACE/Math_I_Homework.pdf"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: math-homework-pdf
+          path: Math_I_Homework.pdf
+          retention-days: 3
