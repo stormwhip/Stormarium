@@ -14,7 +14,7 @@ jobs:
         shell: bash
         run: |
           cp '内容/数学/数学 I 历次作业及解答/latex/main.tex' /tmp/main.tex
-          sed -i 's/fontset=windows/fontset=fandol/; s/{KaiTi}/{FandolKai-Regular}/g; s/{SimSun}/{FandolSong-Regular}/g' /tmp/main.tex
+          sed -i 's/fontset=windows/fontset=fandol/; s/{KaiTi}/{FandolKai-Regular.otf}/g; s/{SimSun}/{FandolSong-Regular.otf}/g' /tmp/main.tex
           cd /tmp
           xelatex -interaction=nonstopmode -halt-on-error main.tex
           cp main.pdf "$GITHUB_WORKSPACE/Math_I_Homework.pdf"
