@@ -384,4 +384,60 @@ F(-3)=F(-2)-\frac{\pi}{8}=\frac{3\pi}{8}.
 \]
 因此原极限为 \(\boxed{2e^{\frac{\pi}{2}-2}}\)。
 
+
+\par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
+\section*{24. \(\displaystyle I=\int_0^2\frac{x}{e^x+e^{2-x}}\,dx\)}
+
+令 \(x=2-u\)，得
+\[
+I=\int_0^2\frac{2-x}{e^x+e^{2-x}}\,dx
+=2\int_0^2\frac{dx}{e^x+e^{2-x}}-I.
+\]
+因此，令 \(t=e^{x-1}\)，有
+\[
+\begin{aligned}
+I&=\frac1e\int_0^2\frac{dx}{e^{x-1}+e^{1-x}}
+=\frac1e\int_{1/e}^{e}\frac{dt}{1+t^2}\\
+&=\frac1e\left(\arctan e-\arctan\frac1e\right)
+=\boxed{\frac2e\left(\arctan e-\frac\pi4\right)}.
+\end{aligned}
+\]
+
+\par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
+\section*{25. 变上限积分}
+
+已知 \(f(x)\) 连续，\(\displaystyle\int_0^x t f(x-t)\,dt=1-\cos x\)，求 \(\displaystyle\int_0^{\pi/2}f(x)\,dx\)。
+
+令 \(u=x-t\)，则
+\[
+\int_0^x t f(x-t)\,dt
+=x\int_0^x f(u)\,du-\int_0^x u f(u)\,du
+=1-\cos x.
+\]
+两边对 \(x\) 求导，得
+\[
+\int_0^x f(u)\,du=\sin x.
+\]
+令 \(x=\frac\pi2\)，得 \(\displaystyle\int_0^{\pi/2}f(x)\,dx=\boxed{1}\)。
+
+\par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
+\section*{26. 周期性与定积分}
+
+设连续函数 \(f(x)\) 在 \((-\infty,+\infty)\) 内满足 \(f(x)=f(x-\pi)+\sin x\)，且 \(\displaystyle\int_0^\pi f(x)\,dx=\frac{\pi^2}{2}\)，求 \(\displaystyle\int_\pi^{3\pi}f(x)\,dx\)。
+
+由题设可得
+\[
+f(x+\pi)=f(x)-\sin x,\qquad f(x+2\pi)=f(x).
+\]
+因此，
+\[
+\begin{aligned}
+\int_\pi^{3\pi}f(x)\,dx
+&=\int_0^\pi\bigl[f(x)-\sin x\bigr]\,dx
++\int_0^\pi f(x)\,dx\\
+&=2\cdot\frac{\pi^2}{2}+[\cos x]_0^\pi
+=\boxed{\pi^2-2}.
+\end{aligned}
+\]
+
 \end{document}
