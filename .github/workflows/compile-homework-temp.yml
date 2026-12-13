@@ -23,7 +23,7 @@ jobs:
           p = Path('output/homework.tex')
           s = p.read_text()
           s = s.replace('fontset=windows', 'fontset=fandol')
-          s = s.replace('{KaiTi}', '{FandolKai-Regular}').replace('{SimSun}', '{FandolSong-Regular}')
+          s = s.replace('{KaiTi}', '{FandolKai-Regular.otf}').replace('{SimSun}', '{FandolSong-Regular.otf}')
           p.write_text(s)
           PY
           cd output
