@@ -1,0 +1,34 @@
+name: Compile homework PDF
+on:
+  push:
+    branches:
+      - 'codex/compile-homework-20261213-146798'
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XeLaTeX and CJK fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq texlive-xetex texlive-lang-chinese texlive-latex-extra fonts-noto-cjk
+      - name: Compile
+        run: |
+          mkdir -p output
+          cp '内容/数学/数学 I 历次作业及解答/latex/main.tex' output/homework.tex
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('output/homework.tex')
+          s = p.read_text()
+          s = s.replace('fontset=windows', 'fontset=fandol')
+          s = s.replace('{KaiTi}', '{FandolKai-Regular}').replace('{SimSun}', '{FandolSong-Regular}')
+          p.write_text(s)
+          PY
+          cd output
+          xelatex -interaction=nonstopmode -halt-on-error homework.tex
+      - uses: actions/upload-artifact@v4
+        with:
+          name: math-homework-pdf
+          path: output/homework.pdf
