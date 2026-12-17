@@ -95,7 +95,7 @@ const NOTE_SLUGS = {
   '预科二竞赛指南': 'prep2-contest-guide', '预科二上学期期末复习手册': 'prep2-final-review',
   '2024级少年班专业选择方案': 'major-selection-2024', '少年班新生Q&A-2025': 'freshmen-qa-2025',
 };
-const TOOL_SLUGS = { '重点总结器': 'summary', '英语课助手': 'english', '光学干涉实验室': 'interference-lab', '原子轨道可视化': 'atomic-orbitals' };
+const TOOL_SLUGS = { '重点总结器': 'summary', '英语课助手': 'english', '波动光学实验室': 'interference-lab', '衍射实验室': 'diffraction-lab', '原子轨道可视化': 'atomic-orbitals' };
 function subjectSlug(subject) { return SUBJECT_SLUGS[subject] || `subject-${sha1(subject).slice(0, 10)}`; }
 function noteSlug(subject, name) { return NOTE_SLUGS[name] || `note-${sha1(`${subject}/${name}`).slice(0, 12)}`; }
 
@@ -140,11 +140,21 @@ const TOOLS = [
     desc: '上传课文或材料，AI 自动完成各项任务',
   },
   {
-    name: '光学干涉实验室',
+    name: '波动光学实验室',
     tpl: 'tool-interference-lab.html',
     assets: 'interference-lab',
+    optics: 'interference',
     ico: 'λ',
-    desc: '旋转三维光路，调节参数，实时观察五种干涉条纹。',
+    desc: '旋转三维光路，调节参数，实时观察干涉条纹、衍射图样与光栅光谱。',
+  },
+  {
+    name: '衍射实验室',
+    tpl: 'tool-interference-lab.html',
+    assets: 'interference-lab',
+    optics: 'diffraction',
+    auxiliaryScript: 'diffraction-lab.js',
+    subpage: true,
+    desc: '观察单缝与圆孔衍射、瑞利判据、光栅衍射和白光光谱。',
   },
   {
     name: '原子轨道可视化',
@@ -946,7 +956,14 @@ function tocLabel(innerHtml) {
     .trim();
 }
 
-function buildToc(html, altHtml) {
+const PREP2_PHYSICS_LEGACY_HEADINGS = new Map([
+  ['一、几何光学（上）', '一几何光学一'],
+  ['二、几何光学（下）', '二几何光学二'],
+  ['三、波动光学（干涉部分）', '三波动光学'],
+  ['四、波动光学（衍射部分）', '四光的衍射'],
+]);
+
+function buildToc(html, altHtml, legacyHeadings) {
   const used = new Set();
   const usedIds = new Set(Array.from(html.matchAll(/\bid="([^"]+)"/g), (m) => m[1]));
   const items = [];
@@ -964,7 +981,7 @@ function buildToc(html, altHtml) {
     const plain = stripTags(src);
     const existing = /id\s*=\s*"([^"]*)"/.exec(attrs);
     sectionNumber++;
-    const legacyId = (existing && existing[1]) || slugify(plain, used);
+    const legacyId = (existing && existing[1]) || legacyHeadings?.get(plain) || slugify(plain, used);
     used.add(legacyId);
     let id = existing && /^[a-zA-Z0-9_-]+$/.test(existing[1]) ? existing[1] : `section-${sectionNumber}`;
     if (!existing || id !== existing[1]) {
@@ -1598,7 +1615,8 @@ async function main() {
       // 同一份 HTML 出两个版本：真页面（KaTeX 标签）/ 纯文字（目录、摘要、搜索用）
       const htmlPlain = math.restoreText(htmlTok);
       // Anchor before restoring formula HTML: standalone display formulas replace <p>.
-      const tokenHeadings = buildToc(htmlTok, htmlPlain);
+      const legacyHeadings = n.noteName === '预科二物理笔记' ? PREP2_PHYSICS_LEGACY_HEADINGS : undefined;
+      const tokenHeadings = buildToc(htmlTok, htmlPlain, legacyHeadings);
       const searchable = searchIndex.annotate(tokenHeadings.html, htmlPlain, n.title, math.previewHtml);
       let html = markPanels(math.restoreHtml(searchable.html.replace(/<a class="anchor"[^>]*>[\s\S]*?<\/a>/g, '')));
 
@@ -1789,9 +1807,10 @@ async function main() {
     map.set(name, info);
   };
   for (const subject of SUBJECTS) registerIconSet(custom.subjectIcons, subject, '学科图标');
-  for (const tool of TOOLS) registerIconSet(custom.toolIcons, tool.name, '工具图标');
+  const toolboxTools = TOOLS.filter((tool) => !tool.subpage);
+  for (const tool of toolboxTools) registerIconSet(custom.toolIcons, tool.name, '工具图标');
   if (custom.subjectIcons.size) ok(`站点素材：学科图标 ${custom.subjectIcons.size} / ${SUBJECTS.length} 个`);
-  if (custom.toolIcons.size) ok(`站点素材：工具图标 ${custom.toolIcons.size} / ${TOOLS.length} 个`);
+  if (custom.toolIcons.size) ok(`站点素材：工具图标 ${custom.toolIcons.size} / ${toolboxTools.length} 个`);
   if (custom.copied === 0) {
     ok('站点素材：未放置自定义素材，全部使用默认样式（favicon 用内联 SVG）');
   } else {
@@ -2037,7 +2056,7 @@ async function main() {
   }).join('\n');
 
   // 工具卡片
-  const toolCards = TOOLS.map((tool) => {
+  const toolCards = toolboxTools.map((tool) => {
     const href = `${TOOL_DIRNAME}/${TOOL_SLUGS[tool.name]}.html`;
     const icon = custom.toolIcons.get(tool.name);
     const icoInner = icon ? customIconInner(icon, tool.name, '') : escapeHtml(tool.ico);
@@ -2064,7 +2083,7 @@ async function main() {
     description: cfg.bio || cfg.siteTitle,
     body: homeBody,
   }));
-  ok(`index.html（笔记与资料 ${SUBJECTS.length} 个学科 + ${cfg.toolboxTitle} ${TOOLS.length} 个工具）`);
+  ok(`index.html（笔记与资料 ${SUBJECTS.length} 个学科 + ${cfg.toolboxTitle} ${toolboxTools.length} 个工具）`);
 
   /* --- 7c. 笔记页（Markdown / PDF 视图；三种格式按实际存在的文件给下载） --- */
   for (let i = 0; i < live.length; i++) {
@@ -2258,6 +2277,11 @@ ${n.html}
       writeText(P(DIRS.out, OUT_ASSETS, jsFile), toolJs);
       extraHead += `\n<link rel="stylesheet" href="../${OUT_ASSETS}/${cssFile}?v=${sha1(toolCss).slice(0, 12)}">`;
       scripts = `<script src="../${OUT_ASSETS}/${jsFile}?v=${sha1(toolJs).slice(0, 12)}" defer></script>`;
+      if (tool.auxiliaryScript) {
+        const source = readText(P(DIRS.assets, tool.auxiliaryScript));
+        writeText(P(DIRS.out, OUT_ASSETS, tool.auxiliaryScript), source);
+        scripts = `<script src="../${OUT_ASSETS}/${tool.auxiliaryScript}?v=${sha1(source).slice(0, 12)}" defer></script>\n${scripts}`;
+      }
       if (tool.worker) {
         const workerJs = readText(P(DIRS.assets, tool.worker));
         // A blob worker also runs when the generated website is opened from disk.
@@ -2265,11 +2289,21 @@ ${n.html}
       }
       if (tool.withKatex) scripts = `<script src="../${OUT_KATEX}/katex.min.js" defer></script>\n${scripts}`;
     }
+    const diffraction = tool.optics === 'diffraction';
     const toolBody = fill(templates.tools.get(tool.name), {
       ROOT: '../',
       '工具箱标题': escapeHtml(cfg.toolboxTitle),
-      '工具名': escapeHtml(tool.name),
+      '工具名': escapeHtml(tool.optics ? '波动光学实验室' : tool.name),
       '工具简介': escapeHtml(tool.desc),
+      OPTICS_SECTION: tool.optics || '',
+      INTERFERENCE_CURRENT: diffraction ? '' : ' aria-current="page"',
+      DIFFRACTION_CURRENT: diffraction ? ' aria-current="page"' : '',
+      PATTERN_TITLE: diffraction ? '衍射图样' : '干涉条纹',
+      PATTERN_PRINCIPLE: diffraction ? '衍射原理' : '条纹原理',
+      OPTICS_NOTE_FRAGMENT: encodeURIComponent(diffraction ? '四光的衍射' : '三波动光学'),
+      LAB_NOTES: diffraction ? '第四章第 1–4 节。三维光路中的孔径与焦距按示意比例绘制。'
+        : '第三章第 4、5.2、6.1–6.4 节。薄膜实验显示反射条纹，光路中的膜厚经放大示意。',
+      INTERFERENCE_REFS_HIDDEN: diffraction ? ' hidden' : '',
     });
     writeText(P(toolOutDir, `${TOOL_SLUGS[tool.name]}.html`), page({
       root: '../',

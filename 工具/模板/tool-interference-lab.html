@@ -6,11 +6,15 @@
   <span class="crumb-current" aria-current="page">{{工具名}}</span>
 </nav>
 
-<section class="tool-page interference-lab" aria-labelledby="lab-title">
+<section class="tool-page interference-lab" data-optics="{{OPTICS_SECTION}}" aria-labelledby="lab-title">
   <header class="tool-head">
     <h1 class="page-title" id="lab-title">{{工具名}}</h1>
     <p class="page-lead">{{工具简介}}</p>
   </header>
+<nav class="tabs lab-navigation" aria-label="波动光学实验室分区">
+  <a class="tab" href="interference-lab.html"{{INTERFERENCE_CURRENT}}><strong>干涉实验室</strong></a>
+  <a class="tab" href="diffraction-lab.html"{{DIFFRACTION_CURRENT}}><strong>衍射实验室</strong></a>
+</nav>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
 <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2.5 8 4.7v9.6l-8 4.7-8-4.7V7.2l8-4.7zM4 7.2l8 4.8 8-4.8M12 12v9.5"/></symbol>
 <symbol id="screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M8 8v6m4-6v6m4-6v6"/></symbol>
@@ -24,8 +28,13 @@
 <symbol id="thick" viewBox="0 0 24 24"><path d="M3 5c6 10 12-2 18 3M3 10c6 10 12-2 18 3M3 15c6 10 12-2 18 3"/></symbol>
 <symbol id="wedge" viewBox="0 0 24 24"><path d="M4 17h16V6L4 17zm6-4v4m5-7v7"/></symbol>
 <symbol id="newton" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2.5"/></symbol>
+<symbol id="slit" viewBox="0 0 24 24"><path d="M4 5h6v14H4zM14 5h6v14h-6zM12 8v8"/></symbol>
+<symbol id="aperture" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="4"/></symbol>
+<symbol id="rayleigh" viewBox="0 0 24 24"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/><path d="M9 12h.01m6 0h.01"/></symbol>
+<symbol id="grating" viewBox="0 0 24 24"><path d="M5 5v14m3-14v14m3-14v14m3-14v14m3-14v14m3-14v14"/></symbol>
+<symbol id="white" viewBox="0 0 24 24"><path d="M3 12h5m2-7v14m1-7 10-6m-10 6h10m-10 0 10 6"/></symbol>
 </svg>
-<div class="tabs" role="tablist" aria-label="选择干涉实验"></div>
+<div class="tabs" role="tablist" aria-label="选择实验"></div>
 <div id="experiment" role="tabpanel">
 <div class="views">
 <section class="tool-panel lab-panel scene-card" aria-labelledby="path-title">
@@ -34,16 +43,16 @@
 <div class="foot"><div class="legend" id="legend"></div><div class="sample-controls" id="sample-controls" role="group" aria-label="突出显示一组光路" hidden><button class="mini sample-choice" data-focus="all" aria-pressed="true">全部</button><button class="mini sample-choice" data-focus="A" aria-pressed="false">A</button><button class="mini sample-choice" data-focus="B" aria-pressed="false">B</button></div></div>
 </section>
 <section class="tool-panel lab-panel fringe-card" aria-labelledby="fringes-title">
-<div class="cardhead"><div class="title"><svg class="icon" aria-hidden="true"><use href="#screen"/></svg><h2 id="fringes-title">干涉条纹</h2><span class="live"><i></i>实时</span></div><button id="gray" class="mini" aria-pressed="false">灰度</button></div>
-<div class="pattern"><canvas id="fringes" role="img" aria-label="模拟干涉条纹"></canvas><span class="screen-badge" id="plane"></span><span class="ruler"><span id="scale-line"></span><span id="scale-text"></span></span></div>
+<div class="cardhead"><div class="title"><svg class="icon" aria-hidden="true"><use href="#screen"/></svg><h2 id="fringes-title">{{PATTERN_TITLE}}</h2><span class="live"><i></i>实时</span></div><button id="gray" class="mini" aria-pressed="false">灰度</button></div>
+<div class="pattern"><canvas id="fringes" role="img" aria-labelledby="fringes-title"></canvas><span class="screen-badge" id="plane"></span><span class="ruler"><span id="scale-line"></span><span id="scale-text"></span></span></div>
 <div class="foot"><span><i class="dot" id="spectral-dot"></i><span id="wavelength"></span></span><span class="reading" id="probe"></span></div><div id="sample-info" class="sample-info" hidden><div><b id="sample-heading"></b></div><div id="sample-detail"></div></div>
 </section>
 <div class="lower">
 <section class="tool-panel lab-panel" aria-labelledby="param-title"><div class="cardhead"><div class="title"><svg class="icon" aria-hidden="true"><use href="#sliders"/></svg><h2 id="param-title">实验参数</h2></div><button class="mini" id="reset-params"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>恢复默认</button></div><div class="params" id="params"></div></section>
-<section class="tool-panel lab-panel" aria-labelledby="principle-title"><div class="cardhead"><div class="title"><svg class="icon" aria-hidden="true"><use href="#book"/></svg><h2 id="principle-title">条纹原理</h2></div></div><div class="principle"><p id="reason"></p><div class="formula" id="formula"></div><p class="measure" id="measure"></p></div></section>
+<section class="tool-panel lab-panel" aria-labelledby="principle-title"><div class="cardhead"><div class="title"><svg class="icon" aria-hidden="true"><use href="#book"/></svg><h2 id="principle-title">{{PATTERN_PRINCIPLE}}</h2></div></div><div class="principle"><p id="reason"></p><div class="formula" id="formula"></div><p class="measure" id="measure"></p></div></section>
 </div>
 </div>
 </div>
-<div class="lab-notes">模型依据<a href="{{ROOT}}notes/physics/prep2-physics.html">《预科二物理笔记》</a>第 4、5.2、6.1–6.4 节。薄膜实验显示反射条纹，光路中的膜厚经放大示意。
-<details><summary>模型参考</summary><a href="https://openstax.org/books/college-physics/pages/27-3-youngs-double-slit-experiment" target="_blank" rel="noopener">OpenStax · 杨氏双缝</a>　<a href="https://openstax.org/books/university-physics-volume-3/pages/3-4-interference-in-thin-films" target="_blank" rel="noopener">OpenStax · 薄膜干涉</a>　<a href="https://citeseerx.ist.psu.edu/document?doi=d75491e5a9b2c452ac4f03406610443cffcc6dcf&amp;repid=rep1&amp;type=pdf" target="_blank" rel="noopener">Handbook of Optics · 等倾条纹</a>　<a href="https://sciencedemonstrations.fas.harvard.edu/presentations/newtons-rings" target="_blank" rel="noopener">Harvard · 牛顿环</a></details></div>
+<div class="lab-notes">模型依据<a href="{{ROOT}}notes/physics/prep2-physics.html#{{OPTICS_NOTE_FRAGMENT}}">《预科二物理笔记》</a>{{LAB_NOTES}}
+<details{{INTERFERENCE_REFS_HIDDEN}}><summary>模型参考</summary><a href="https://openstax.org/books/college-physics/pages/27-3-youngs-double-slit-experiment" target="_blank" rel="noopener">OpenStax · 杨氏双缝</a>　<a href="https://openstax.org/books/university-physics-volume-3/pages/3-4-interference-in-thin-films" target="_blank" rel="noopener">OpenStax · 薄膜干涉</a>　<a href="https://citeseerx.ist.psu.edu/document?doi=d75491e5a9b2c452ac4f03406610443cffcc6dcf&amp;repid=rep1&amp;type=pdf" target="_blank" rel="noopener">Handbook of Optics · 等倾条纹</a>　<a href="https://sciencedemonstrations.fas.harvard.edu/presentations/newtons-rings" target="_blank" rel="noopener">Harvard · 牛顿环</a></details></div>
 </section>

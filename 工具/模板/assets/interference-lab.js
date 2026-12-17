@@ -6,7 +6,7 @@ const TAU = 2 * Math.PI;
 const clamp = (x, min, max) => Math.min(max, Math.max(min, x));
 const wavelength = ['lambda', '光波长 λ', 'nm', 400, 700, 1, 532];
 const index = ['n', '薄膜折射率 n₂', '', 1.10, 1.80, .01, 1.33, 2];
-const modes = {
+const interferenceModes = {
   young: {
     title:'杨氏干涉', short:'双缝叠加', plane:'接收屏', half:6, scale:2,
     params:[wavelength,['d','双缝间距 d','mm',.15,.95,.01,.40,2],['D','缝屏距离 D','m',.5,2,.01,1,2]],
@@ -61,8 +61,14 @@ function filmPath(key,p,x,y) {
   if (key === 'wedge') return 2 * (x + 6) * p.alpha;
   return (x*x + y*y) / p.R;
 }
+const diffraction = document.querySelector('.interference-lab').dataset.optics === 'diffraction';
+const modes = diffraction ? diffractionModes : interferenceModes;
 const sampleColors = {A:'#cfb1ff', B:'#ffb579'};
-const fieldHalf = (key,p) => key === 'angle' ? Math.max(26,p.f*Math.tan(.222)) : modes[key].half;
+const fieldHalf = (key,p) => {
+  if (key === 'angle') return Math.max(26,p.f*Math.tan(.222));
+  const {half} = modes[key];
+  return typeof half === 'function' ? half(p) : half;
+};
 function sameOrderSamples(key,p) {
   if (key === 'young') return null;
   const half = fieldHalf(key,p);
@@ -115,10 +121,13 @@ const ctx = canvas.getContext('2d'), fringeCtx = fringes.getContext('2d');
 const bitmap = document.createElement('canvas'), bitmapCtx = bitmap.getContext('2d');
 const initialCamera = {yaw:.55,pitch:.44,zoom:1};
 const camera = {...initialCamera};
-let current = 'young', gray = false, pointer = null, dirtyFringe = true, frame = 0;
+let gray = false, pointer = null, dirtyFringe = true, frame = 0;
 let samples = null, focus = 'all';
-const tablist = document.querySelector('.tabs');
+let readIntensity;
+let spectralSample;
+const tablist = document.querySelector('[role="tablist"]');
 const modeKeys = Object.keys(modes);
+let current = modeKeys[0];
 tablist.innerHTML = modeKeys.map((key,i) => '<button class="tab" id="tab-' + key +
   '" role="tab" aria-controls="experiment" data-key="' + key +
   '"><span class="shape">' + icon(key) + '</span><span><strong>' + modes[key].title +
@@ -140,18 +149,24 @@ function renderFringes() {
   const aspect = h / w, half = fieldHalf(current,p);
   const bw = Math.round(clamp(w * 1.35, 320, 700)), bh = Math.round(bw * aspect);
   bitmap.width = bw; bitmap.height = bh;
-  const rgb = gray ? [244,245,252] : spectrum(p.lambda);
+  const rgb = gray || m.spectral ? [245,245,245] : spectrum(p.lambda);
+  const xs = Array.from({length:bw},(_,col) => ((col + .5) * 2 / bw - 1) * half);
+  const profile = spectralSample ? xs.map(spectralSample) : null;
+  const columnPower = !profile && (current === 'slit' || current === 'grating')
+    ? xs.map(x => readIntensity(x,0)) : null;
+  const base = gray ? [8,8,8] : [6,8,16];
   const image = bitmapCtx.createImageData(bw,bh);
   const data = image.data;
   for (let row=0; row<bh; row++) {
     const y = (1 - (row + .5) * 2 / bh) * half * aspect;
     for (let col=0; col<bw; col++) {
-      const x = ((col + .5) * 2 / bw - 1) * half;
-      const light = intensity(current,p,x,y) ** .78;
+      const light = (profile ? profile[col].light : columnPower?.[col] ?? readIntensity(xs[col],y)) ** (diffraction ? .57 : .78);
       const i = (row*bw+col)*4;
-      data[i] = 6 + (rgb[0]-6)*light;
-      data[i+1] = 8 + (rgb[1]-8)*light;
-      data[i+2] = 16 + (rgb[2]-16)*light;
+      for (let channel=0; channel<3; channel++) {
+        const strength = profile && !gray ? profile[col].rgb[channel] ** .47 : light;
+        const peak = profile ? 250 : rgb[channel];
+        data[i+channel] = base[channel] + (peak-base[channel])*strength;
+      }
       data[i+3] = 255;
     }
   }
@@ -208,10 +223,13 @@ function updateReadout() {
   }
   const [label,value,unit] = m.metric(p);
   $('measure').innerHTML = label + '　<b>' + value + (unit === 'mm' || unit === 'μm' ? ' ' : '') + unit + '</b>';
-  $('spectral-dot').style.background = 'rgb(' + spectrum(p.lambda).join(',') + ')';
-  $('wavelength').textContent = 'λ ' + p.lambda + ' nm';
-  $('probe').textContent = '归一化光强';
-  samples = sameOrderSamples(current,p);
+  $('spectral-dot').style.background = m.spectral ? '#f4f5fc' : 'rgb(' + spectrum(p.lambda).join(',') + ')';
+  $('wavelength').textContent = m.spectral ? '白光 · 400–700 nm' : 'λ ' + p.lambda + ' nm';
+  $('probe').textContent = m.reference ? '以' + m.reference + '为 I₀' : '归一化光强';
+  spectralSample = m.spectral ? whiteSampler(p,spectrum) : null;
+  readIntensity = spectralSample ? x => spectralSample(x).light
+    : m.sample ? m.sample(p) : m.intensity ? (x,y) => m.intensity(p,x,y) : (x,y) => intensity(current,p,x,y);
+  samples = diffraction ? null : sameOrderSamples(current,p);
   $('sample-info').hidden = !samples;
   if (samples) {
     $('sample-heading').textContent = 'A、B 同属第 ' + samples.k + ' 级亮纹';
@@ -229,14 +247,18 @@ function select(key) {
   }
   $('experiment').setAttribute('aria-labelledby','tab-' + key);
   $('hud').innerHTML = '<i></i>' + String(modeKeys.indexOf(key)+1).padStart(2,'0') + ' / ' + m.short;
-  $('legend').innerHTML = key === 'young'
+  $('legend').innerHTML = diffraction
+    ? '<span><i class="raykey in"></i>入射平行光</span><span><i class="raykey"></i>' +
+      (key === 'rayleigh' ? '物点 A</span><span><i class="raykey second"></i>物点 B' : '衍射光') + '</span>'
+    : key === 'young'
     ? '<span><i class="raykey in"></i>入射光</span><span><i class="raykey"></i>经 S₁</span><span><i class="raykey second"></i>经 S₂</span>'
     : '<span><b class="color-a">A</b> 第 1 组</span><span><b class="color-b">B</b> 第 2 组</span><span><i class="raykey solid"></i>上表面反射</span><span><i class="raykey dashed"></i>下表面反射</span>';
-  $('sample-controls').hidden = key === 'young';
+  $('sample-controls').hidden = diffraction || key === 'young';
   setFocus('all');
   $('plane').textContent = m.plane;
   $('scale-text').textContent = m.scale + ' mm';
   fringes.setAttribute('aria-label',m.title + '在' + m.plane + '上的归一化光强分布');
+  fringes.removeAttribute('aria-labelledby');
   $('reason').textContent = m.reason;
   $('formula').innerHTML = m.formula;
   showParameters();
@@ -288,9 +310,13 @@ fringes.addEventListener('pointermove', e => {
   const rect = fringes.getBoundingClientRect(), half = fieldHalf(current,values[current]);
   const x = (2*(e.clientX-rect.left)/rect.width-1)*half;
   const y = (rect.height-2*(e.clientY-rect.top))/rect.width*half;
-  $('probe').textContent = 'I / Iₘₐₓ  ' + intensity(current,values[current],x,y).toFixed(3);
+  const reference = modes[current].reference ? 'I₀' : 'Iₘₐₓ';
+  $('probe').textContent = 'I / ' + reference + '  ' + readIntensity(x,y).toFixed(3);
 });
-fringes.addEventListener('pointerleave', () => $('probe').textContent = '归一化光强');
+fringes.addEventListener('pointerleave', () => {
+  const {reference} = modes[current];
+  $('probe').textContent = reference ? '以' + reference + '为 I₀' : '归一化光强';
+});
 
 
 const rayColors = {in:'#aab8d8',first:'#b093ff',second:'#60e8ee'};
@@ -299,6 +325,7 @@ const plateEdge = 'rgba(156,176,231,.72)';
 const point = (x,y,z) => [x,y,z];
 function setupGeometry() {
   const p = values[current];
+  if (diffraction) return diffractionGeometry(current,p,bitmap.height / bitmap.width);
   const geo = {faces:[], rays:[], marks:[], labels:[], screens:[], details:[], sampleMarks:[]};
   const face = (vertices,fill=plateColor,stroke=plateEdge) => geo.faces.push({vertices,fill,stroke});
   const path = (vertices,kind,main=true,group=null) => geo.rays.push({vertices,kind,main,group});
@@ -459,7 +486,7 @@ function drawScene() {
   const bg = ctx.createRadialGradient(w*.49,h*.38,0,w*.49,h*.45,Math.max(w*.67,h*.68));
   bg.addColorStop(0,'#25264a'); bg.addColorStop(.65,'#15182f'); bg.addColorStop(1,'#0d1022');
   ctx.fillStyle = bg; ctx.fillRect(0,0,w,h);
-  const young = current === 'young';
+  const young = current === 'young' || diffraction;
   const unit = Math.min(w/(young ? 9.45 : 8.35),h/(young ? 4.7 : 6.42))*camera.zoom;
   const cx = young ? -.16 : -.76, cz = young ? 1.18 : 2.02;
   const cyaw = Math.cos(camera.yaw), syaw = Math.sin(camera.yaw);
