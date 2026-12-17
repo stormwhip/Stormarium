@@ -1,0 +1,795 @@
+\documentclass[11pt,a4paper,fontset=windows]{ctexart}
+\usepackage{amsmath,amssymb,geometry,needspace,graphicx}
+\geometry{left=87bp,right=87bp,top=72bp,bottom=108.58bp}
+\setCJKmainfont[AutoFakeBold=2]{KaiTi}
+\setCJKsansfont[AutoFakeBold=2]{KaiTi}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.08}
+\ctexset{section={format=\large\bfseries,beforeskip=10pt,afterskip=5pt}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\graphicspath{{../图片/}{图片/}}
+\pagestyle{plain}
+\begin{document}
+\newCJKfontfamily\titlefont[AutoFakeBold=2]{SimSun}
+\begin{center}\LARGE\titlefont\bfseries 物理 I 历次作业及解答\end{center}\vspace{0.3em}
+
+\section*{几何光学}
+
+\subsection*{1. 论述题1}
+
+\Needspace{5\baselineskip}
+\subsubsection*{1.1 费马原理与反射定律}
+
+\textbf{题}：什么是费马原理？试证明反射定律符合费马原理.
+
+\textbf{解}：费马（Fermat）原理指出，光在两点之间沿光程取驻值的路径传播.
+
+将反射面置于 \(x\) 轴，设起点和终点分别为 \(A(x_1,y_1)\)、\(B(x_2,y_2)\)，反射点为 \(P(x,0)\)，其中 \(x_1<x_2\)，\(y_1,y_2>0\). 设反射面同侧均匀介质的折射率为 \(n\)，则光程为
+
+\[
+L(x)=n\left(\sqrt{(x-x_1)^2+y_1^2}+\sqrt{(x_2-x)^2+y_2^2}\right)
+\]
+
+由驻值条件 \(L'(x)=0\) 得
+
+\[
+\dfrac{x-x_1}{\sqrt{(x-x_1)^2+y_1^2}}=\dfrac{x_2-x}{\sqrt{(x_2-x)^2+y_2^2}}
+\]
+
+两端同号，故反射点满足 \(x_1<x<x_2\). 两端依次是入射角和反射角的正弦，且两角都在 \(0\) 到 \(\dfrac{\pi}{2}\) 之间，故入射角等于反射角.
+
+\Needspace{5\baselineskip}
+\subsubsection*{1.2 海市蜃楼}
+
+\textbf{题}：海市蜃楼的景象是怎么产生的？
+
+\textbf{解}：不同高度的空气温度、密度不同，折射率随高度变化. 远处景物发出的光通过这些空气层时连续折射，传播路径发生弯曲. 人眼沿光线入眼方向反向作直线延长，便在景物实际位置的上方或下方看到虚像.
+
+\subsection*{2. 画图题2}
+
+\Needspace{5\baselineskip}
+\subsubsection*{2.1 由共轭物像作光组焦点}
+
+\textbf{题}：已知物 \(AB\)、像 \(A'B'\) 及光组的两主平面，画出光组的焦点 \(F\) 和 \(F'\)，其中物方与像方折射率相等.
+
+\textbf{解}：从 \(B\) 作平行于光轴的入射线，在第一主平面取其交点，在第二主平面取等高点. 连接该等高点和 \(B'\)，连线与光轴的交点为 \(F'\).
+
+反过来，从 \(B'\) 水平向左作线，在第二主平面取其交点，在第一主平面取等高点. 连接该等高点和 \(B\)，连线与光轴的交点为 \(F\). 图中两条光线分别在物方和像方与光轴平行.
+
+\begin{center}
+\begin{minipage}{0.75\linewidth}\centering
+\includegraphics[width=\linewidth]{geometry-focal-points.png}
+\par{\small 由一对共轭物像和两主平面作出物方与像方焦点}
+\end{minipage}
+\end{center}
+
+\(F\) 在第一主平面左侧，\(F'\) 在第二主平面右侧.
+
+\Needspace{5\baselineskip}
+\subsubsection*{2.2 虚物成像}
+
+\textbf{题}：如图所示，虚物 \(AB\) 位于第二主平面与像方焦点 \(F'\) 之间. 画出虚物的像 \(A'B'\).
+
+\textbf{解}：取两条入射线，使其向前延长都经过 \(B\). 第一条与光轴平行，出射线经过 \(F'\). 第二条从 \(F\) 射向第一主平面，出射线与光轴平行.
+
+\begin{center}
+\begin{minipage}{0.75\linewidth}\centering
+\includegraphics[width=\linewidth]{geometry-virtual-object.png}
+\par{\small 两条指向虚物顶点的入射线经光组折射后相交成实像}
+\end{minipage}
+\end{center}
+
+两条出射线的交点为 \(B'\)，其在光轴上的垂足为 \(A'\). 得到位于第二主平面右侧的正立实像.
+
+\Needspace{5\baselineskip}
+\subsubsection*{2.3 物方焦平面上的物体成像}
+
+\textbf{题}：求位于物方焦平面上的物体 \(AB\) 的像，其中 \(B\) 与物方焦点 \(F\) 重合.
+
+\textbf{解}：从 \(A\) 发出的平行于光轴的光线，出射后经过 \(F'\). 从 \(A\) 射向第一主点 \(H\) 的光线，则从第二主点 \(H'\) 沿同一出射方向射出.
+
+\begin{center}
+\begin{minipage}{0.75\linewidth}\centering
+\includegraphics[width=\linewidth]{geometry-focal-plane.png}
+\par{\small 物方焦平面上的轴外点发出的光经光组后成为平行光}
+\end{minipage}
+\end{center}
+
+从 \(A\) 发出的光经光组后成为沿斜向传播的平行光，从 \(B\) 发出的光成为平行于光轴的光. 像位于无穷远处.
+
+\Needspace{5\baselineskip}
+\subsubsection*{2.4 发散光组的轴上物点成像}
+
+\textbf{题}：已知发散光组的焦点 \(F\) 和 \(F'\)，求轴上物点 \(A\) 的像.
+
+\textbf{解}：在 \(A\) 正上方取辅助点 \(B\). 从 \(B\) 发出一条平行于光轴的光线，出射线的反向延长线经过 \(F'\). 再取一条由 \(B\) 射向 \(F\) 的入射线，其经光组后平行于光轴.
+
+\begin{center}
+\begin{minipage}{0.75\linewidth}\centering
+\includegraphics[width=\linewidth]{geometry-axial-object.png}
+\par{\small 借助辅助点和出射线的反向延长线求轴上物点的虚像}
+\end{minipage}
+\end{center}
+
+两条出射线反向延长相交于 \(B'\). 从 \(B'\) 向光轴作垂线，垂足 \(A'\) 即所求的虚像，位于 \(F'\) 与第一主平面之间.
+
+\subsection*{3. 计算题3}
+
+\Needspace{5\baselineskip}
+\subsubsection*{3.1 玻璃球成像}
+
+\textbf{题}：玻璃球的折射率为 \(1.5\)，半径为 \(4\,\text{cm}\). 物体位于距球表面 \(6\,\text{cm}\) 处. 求像到玻璃球表面的距离和横向放大率.
+
+\textbf{解}：以光从左向右传播为正方向，在两个球面分别从其顶点量取有符号距离. 球面折射的物像关系和横向放大率为
+
+\[
+\dfrac{n'}{l'}-\dfrac{n}{l}=\dfrac{n'-n}{r}\qquad \beta=\dfrac{nl'}{n'l}
+\]
+
+对第一球面取 \(n_1=1\)、\(n_1'=1.5\)、\(l_1=-6\,\text{cm}\)、\(r_1=4\,\text{cm}\)，得 \(l_1'=-36\,\text{cm}\)，\(\beta_1=4\).
+
+球的直径为 \(8\,\text{cm}\)，故对第二球面有 \(l_2=l_1'-8\,\text{cm}=-44\,\text{cm}\). 取 \(n_2=1.5\)、\(n_2'=1\)、\(r_2=-4\,\text{cm}\)，得
+
+\[
+l_2'=11\,\text{cm}\qquad \beta_2=-\dfrac{3}{8}\qquad \beta=\beta_1\beta_2=-1.5
+\]
+
+像在出射球面外 \(11\,\text{cm}\) 处，为倒立实像.
+
+\Needspace{5\baselineskip}
+\subsubsection*{3.2 镀银平凸透镜}
+
+\textbf{题}：一束平行光垂直入射到平凸透镜上，会聚于透镜后 \(480\,\text{mm}\) 处. 若在透镜凸面镀银，平行光会聚于透镜前 \(80\,\text{mm}\) 处. 求透镜折射率和凸面曲率半径.
+
+\textbf{解}：平行光由平面入射，设凸面曲率半径的大小为 \(R\)，透镜折射率为 \(n\). 采用近轴薄透镜近似. 未镀银时，平行光经凸面折射后在空气中会聚，有
+
+\[
+480\,\text{mm}=\dfrac{R}{n-1}
+\]
+
+镀银后，凸面的反射面从玻璃内看是凹面镜，反射光在玻璃中的会聚距离为 \(\dfrac{R}{2}\). 反射光从平面出射到空气中，近轴会聚距离变为原来的 \(\dfrac{1}{n}\)，得
+
+\[
+80\,\text{mm}=\dfrac{R}{2n}
+\]
+
+联立得 \(n=1.5\)，\(R=240\,\text{mm}\). 若以入射光方向为正，凸面的有符号曲率半径为 \(-240\,\text{mm}\).
+
+\Needspace{5\baselineskip}
+\subsubsection*{3.3 切割会聚透镜后的成像}
+
+\textbf{题}：在焦距为 \(10\,\text{cm}\) 的会聚透镜上切去宽 \(1\,\text{cm}\) 的中央部分 \(C\)，将余下的两部分粘合. 在新透镜的对称轴上距透镜 \(5\,\text{cm}\) 处放一点光源，求像的位置.
+
+\begin{center}
+\begin{minipage}{0.75\linewidth}\centering
+\includegraphics[width=\linewidth]{geometry-cut-lens.png}
+\par{\small 从会聚透镜切去中央条带并将上下两部分移合}
+\end{minipage}
+\end{center}
+
+\textbf{解}：以透镜平面为纵向测量基准，以新透镜的对称轴为横向高度零点. 原透镜的上半部分下移 \(0.5\,\text{cm}\)，下半部分上移 \(0.5\,\text{cm}\)，两部分各自的焦距仍为 \(10\,\text{cm}\).
+
+两部分的轴向物距都为 \(l=-5\,\text{cm}\). 由薄透镜成像公式得
+
+\[
+\dfrac{1}{l'}-\dfrac{1}{-5\,\text{cm}}=\dfrac{1}{10\,\text{cm}}\qquad l'=-10\,\text{cm}\qquad \beta=\dfrac{l'}{l}=2
+\]
+
+设某一部分的光轴高度为 \(y_0\)，点光源相对该光轴的高度是 \(-y_0\)，故虚像相对公共对称轴的高度为 \(y_0+2(-y_0)=-y_0\). 因此在透镜物方 \(10\,\text{cm}\) 处有两个虚像，分别位于对称轴上方和下方 \(0.5\,\text{cm}\)，间距为 \(1\,\text{cm}\).
+
+\Needspace{5\baselineskip}
+\subsubsection*{3.4 双光组成像}
+
+\textbf{题}：空气中有两个相距 \(15\,\text{mm}\) 的光组，其像方焦距依次为 \(-24\,\text{mm}\) 和 \(50\,\text{mm}\). 高 \(25\,\text{mm}\) 的物体正立于第一个光组左方 \(80\,\text{mm}\) 处. 分别用作图和计算求最终像的位置及高度.
+
+\textbf{解}：
+
+\textbf{作图}　将各光组画为其等效光学平面. 从物顶 \(B\) 分别作平行于光轴的光线和通过第一光组中心的光线. 经第一光组后，将两条光线反向延长，交于中间像顶 \(B_1\). 后续光线在第二光组处保持入射高度，再按第二光组的会聚作用出射. 作图时，对任一入射方向，从第二光组中心作平行的辅助线，其与第二光组像方焦平面的交点也在对应出射线上.
+
+\begin{center}
+\begin{minipage}{0.75\linewidth}\centering
+\includegraphics[width=\linewidth]{geometry-two-groups.png}
+\par{\small 依次折射并反向延长两组出射光线，得到中间虚像和最终虚像}
+\end{minipage}
+\end{center}
+
+两条最终出射线反向延长交于 \(B'\). 按相同比例作图，从光轴读得 \(A'\) 在第一光组左方约 \(86\,\text{mm}\)，像高约 \(17\,\text{mm}\).
+
+\textbf{计算}　由 \(\dfrac{1}{l_i'}-\dfrac{1}{l_i}=\dfrac{1}{f_i'}\)，分别计算两光组的有符号物距与像距. 对第一光组有
+
+\[
+l_1=-80\,\text{mm}\qquad l_1'=-\dfrac{240}{13}\,\text{mm}
+\]
+
+中间像作为第二光组的物，对第二光组有
+
+\[
+l_2=l_1'-15\,\text{mm}=-\dfrac{435}{13}\,\text{mm}\qquad l_2'=-\dfrac{4350}{43}\,\text{mm}
+\]
+
+两次横向放大率相乘，得到最终像高
+
+\[
+y'=\dfrac{l_1'}{l_1}\dfrac{l_2'}{l_2}\,y=\dfrac{750}{43}\,\text{mm}\approx17.44\,\text{mm}
+\]
+
+最终像为正立虚像，位于第二光组左方约 \(101.16\,\text{mm}\)，也就是第一光组左方约 \(86.16\,\text{mm}\).
+
+\section*{光的干涉}
+
+\subsection*{1. 简述题}
+
+\Needspace{5\baselineskip}
+\subsubsection*{1.1 劈尖干涉检测工件表面}
+
+\textbf{题}：用劈尖干涉法检测工件表面的缺陷. 波长为 \(a\) 的单色平行光垂直入射，观察到如图所示的条纹. 每条条纹弯曲部分的顶点恰好与其左侧相邻条纹的直线部分的延长线相切. 判断缺陷是凹陷还是凸起，并求其深度或高度.
+
+\begin{center}
+\begin{minipage}{0.75\linewidth}\centering
+\includegraphics[width=\linewidth]{interference-wedge.png}
+\par{\small 向空气劈尖薄端弯曲的反射条纹及检测装置}
+\end{minipage}
+\end{center}
+
+\textbf{解}：以向右为 \(x\) 的正方向. 设完好处的空气层厚度为 \(d_0(x)\)，相邻直条纹的间距为 \(\Delta x\)，则
+
+\[
+d_0(x)-d_0(x-\Delta x)=\dfrac{a}{2}
+\]
+
+同一条反射干涉条纹上的空气层厚度相等. 设该条纹的直线部分在 \(x=x_0\)，弯曲顶点在 \(x=x_0-\Delta x\). 顶点处的实际厚度为 \(d_0(x_0)\)，大于该处表面完好时的厚度 \(d_0(x_0-\Delta x)\). 空气层增厚对应工件表面凹陷，凹陷深度为
+
+\[
+h=d_0(x_0)-d_0(x_0-\Delta x)=\dfrac{a}{2}
+\]
+
+\Needspace{5\baselineskip}
+\subsubsection*{1.2 平凸透镜抬升时的牛顿环}
+
+\textbf{题}：将一块平凸透镜放在平玻璃上，构成如图所示的牛顿（Newton）环装置. 当平凸透镜缓慢向上平移时，反射光形成的干涉环怎样变化？说明原因.
+
+\begin{center}
+\begin{minipage}{0.75\linewidth}\centering
+\includegraphics[width=\linewidth]{interference-newton.png}
+\par{\small 平凸透镜垂直抬升后的空气膜及中心间距}
+\end{minipage}
+\end{center}
+
+\textbf{解}：设透镜的曲率半径为 \(R\)，中心空气隙为 \(h\)，离中心距离为 \(r\) 处的空气膜厚度为 \(d\). 近轴条件下
+
+\[
+d\approx h+\dfrac{r^2}{2R}
+\]
+
+两束反射光中有一束发生半波损失. 设真空波长为 \(\lambda\)，第 \(k\) 级暗环满足 \(2d=k\lambda\)，其半径为
+
+\[
+r_k\approx\sqrt{R(k\lambda-2h)}\qquad k\lambda\geq 2h
+\]
+
+抬升透镜时，\(h\) 增大，各级环向中心收缩并依次消失. 中心在 \(2h=k\lambda\) 时最暗，在 \(2h=(k+\dfrac12)\lambda\) 时最亮，因此随抬升过程交替变亮、变暗.
+
+\subsection*{2. 计算题}
+
+\Needspace{5\baselineskip}
+\subsubsection*{2.1 双缝光路中的玻璃片}
+
+\textbf{题}：在杨氏（Young）双缝实验的一束光路中插入折射率为 \(1.5\) 的玻璃片，光屏上原第 \(5\) 级亮条纹的位置变为中央亮条纹. 已知光波长为 \(600\,\text{nm}\)，求玻璃片的厚度.
+
+\textbf{解}：设玻璃片厚度为 \(l\)，折射率为 \(n\). 玻璃片替代等厚的空气，使该束光的光程增加 \((n-1)l\). 原第 \(5\) 级亮纹处的光程差大小为 \(5\lambda\)，插入玻璃片后该处的光程差为零，故
+
+\[
+(n-1)l=5\lambda
+\]
+
+代入题给数据，得
+
+\[
+l=\dfrac{5\times600\,\text{nm}}{1.5-1}=6000\,\text{nm}=6.0\,\mu\text{m}
+\]
+
+\Needspace{5\baselineskip}
+\subsubsection*{2.2 圆锥形空气膜的等厚干涉}
+
+\textbf{题}：在平面玻璃片 \(B\) 上端正地放置一个顶角很大的平底圆锥 \(A\)，使锥顶与玻璃片接触. 圆锥与玻璃片之间形成劈尖角 \(\theta\) 很小的空气薄层. 如图所示，波长为 \(\lambda\) 的单色平行光从上方垂直入射圆锥的平面.
+
+\begin{center}
+\begin{minipage}{0.75\linewidth}\centering
+\includegraphics[width=\linewidth]{interference-cone.png}
+\par{\small 平底圆锥与玻璃片之间的空气劈尖截面}
+\end{minipage}
+\end{center}
+
+（1）写出反射明条纹的条件，并说明干涉图样的形状.
+
+（2）求相邻暗条纹处的空气隙厚度之差.
+
+（3）圆锥稍向左倾斜时，条纹如何变化？
+
+\textbf{解}：
+
+\textbf{（1）明条纹.} 设距锥顶接触点的水平距离为 \(r\)，则空气隙厚度为 \(d=r\tan\theta\approx r\theta\). 两束反射光有一次半波损失，明纹条件为
+
+\[
+2d+\dfrac{\lambda}{2}=k\lambda\qquad k=1,2,3,\dots
+\]
+
+因此第 \(k\) 条明纹的半径为
+
+\[
+r_k=\dfrac{(2k-1)\lambda}{4\tan\theta}\approx\dfrac{(2k-1)\lambda}{4\theta}
+\]
+
+干涉图样为以接触点为圆心的等间距同心圆环.
+
+\textbf{（2）厚度差.} 第 \(k\) 条暗纹处满足 \(2d_k=k\lambda\)，其中 \(k=0,1,2,\dots\). 因此相邻暗条纹处的厚度差为
+
+\[
+\Delta d=d_{k+1}-d_k=\dfrac{\lambda}{2}
+\]
+
+\textbf{（3）条纹变化.} 锥顶保持接触，向左倾斜后左侧空气层沿径向增厚较慢，右侧增厚较快. 同级条纹对应固定的膜厚，因此环形条纹向左拉长，左侧间距增大，右侧间距减小.
+
+\begin{center}
+\begin{minipage}{0.75\linewidth}\centering
+\includegraphics[width=\linewidth]{interference-cone-tilt.png}
+\par{\small 圆锥向左倾斜前后等厚条纹的比较}
+\end{minipage}
+\end{center}
+
+\Needspace{5\baselineskip}
+\subsubsection*{2.3 油膜的反射相消}
+
+\textbf{题}：单色平面波垂直照射在覆盖玻璃板的均匀油膜上. 油膜折射率为 \(1.30\)，玻璃板折射率为 \(1.50\). 连续调节入射波长，观察到 \(500\,\text{nm}\) 与 \(700\,\text{nm}\) 的光在反射中相消，在两者之间无其他相消波长. 求油膜的厚度.
+
+\textbf{解}：两束光分别在空气与油膜、油膜与玻璃的界面反射，均从低折射率介质射向高折射率介质，反射相变相同. 设油膜厚度为 \(e\)，折射率为 \(n\)，相消条件为
+
+\[
+2ne=\left(k+\dfrac12\right)\lambda\qquad k=0,1,2,\dots
+\]
+
+设 \(\lambda_1=700\,\text{nm}\)，\(\lambda_2=500\,\text{nm}\). 两个相消波长之间无其他相消波长，因此较短的 \(\lambda_2\) 对应的级次比较长的 \(\lambda_1\) 高一级. 由两式相减得
+
+\[
+2ne\left(\dfrac{1}{\lambda_2}-\dfrac{1}{\lambda_1}\right)=1
+\]
+
+代入数据得
+
+\[
+e=\dfrac{\lambda_1\lambda_2}{2n(\lambda_1-\lambda_2)}\approx673\,\text{nm}=0.673\,\mu\text{m}
+\]
+
+\section*{热力学}
+
+\subsection*{1. 理想气体循环中的吸热与放热}
+
+\textbf{题}：一定质量的理想气体完成图示的 \(1\to2\to3\to1\) 循环. 判断各过程中气体的吸热、放热情况.
+
+（A）\(1\to2\)、\(3\to1\) 吸热，\(2\to3\) 放热.
+
+（B）\(2\to3\) 吸热，\(1\to2\)、\(3\to1\) 放热.
+
+（C）\(1\to2\) 吸热，\(2\to3\)、\(3\to1\) 放热.
+
+（D）\(2\to3\)、\(3\to1\) 吸热，\(1\to2\) 放热.
+
+\begin{center}
+\begin{minipage}{0.75\linewidth}\centering
+\includegraphics[width=\linewidth]{thermal-01-vt.png}
+\par{\small 理想气体在体积与温度图上的循环过程}
+\end{minipage}
+\end{center}
+
+（A）\(1\to2\)、\(3\to1\) 吸热，\(2\to3\) 放热.
+
+（B）\(2\to3\) 吸热，\(1\to2\)、\(3\to1\) 放热.
+
+（C）\(1\to2\) 吸热，\(2\to3\)、\(3\to1\) 放热.
+
+（D）\(2\to3\)、\(3\to1\) 吸热，\(1\to2\) 放热.
+
+\textbf{解}：选 C. 图中 \(1\to2\) 的延长线过原点，\(V/T\) 恒定，气体等压升温并膨胀，因而吸热. \(2\to3\) 等体降温，气体放热. \(3\to1\) 等温压缩，内能不变，外界对气体做功，气体放热.
+
+\subsection*{2. 热机的最大效率}
+
+\textbf{题}：一台热机在温度分别为 \(327\,{}^\circ\text{C}\) 和 \(27\,{}^\circ\text{C}\) 的热源之间工作，求其理论上的最大效率.
+
+（A）\(25\%\).　（B）\(50\%\).　（C）\(75\%\).　（D）\(91.74\%\).
+
+（A）\(25\%\)　（B）\(50\%\)　（C）\(75\%\)　（D）\(91.74\%\).
+
+\textbf{解}：选 B. 高温热源与低温热源的热力学温度分别约为 \(600\,\text{K}\) 和 \(300\,\text{K}\). 卡诺（Carnot）效率为
+
+\[
+\eta_{\max}=1-\dfrac{T_{\mathrm{L}}}{T_{\mathrm{H}}}\approx1-\dfrac{300}{600}=50\%
+\]
+
+\subsection*{3. 卡诺热机的设计}
+
+\textbf{题}：一台设计中的可逆热机每循环一次从 \(400\,\text{K}\) 的高温热源吸热 \(1800\,\text{J}\)，向 \(300\,\text{K}\) 的低温热源放热 \(800\,\text{J}\)，同时对外做功 \(1000\,\text{J}\). 判断此设计能否实现.
+
+（A）可以，符合热力学第一定律.
+
+（B）可以，符合热力学第二定律.
+
+（C）不可以，卡诺循环所做的功不能大于向低温热源放出的热量.
+
+（D）不可以，这台热机的效率超过理论值.
+
+（A）可以，符合热力学第一定律.
+
+（B）可以，符合热力学第二定律.
+
+（C）不可以，卡诺循环所做的功不能大于向低温热源放出的热量.
+
+（D）不可以，热机效率超过理论值.
+
+\textbf{解}：选 D. 设计给出的效率为 \(\dfrac{1000}{1800}\approx55.6\%\)，而两热源之间的 Carnot 效率为 \(1-\dfrac{300}{400}=25\%\). 前者超过理论上限.
+
+\subsection*{4. 两个卡诺循环的比较}
+
+\textbf{题}：图中两个 Carnot 循环分别沿 \(ABCDA\) 和 \(ABC'D'A\) 进行. 比较它们的效率 \(\eta_1\)、\(\eta_2\) 和循环净功 \(W_1\)、\(W_2\).
+
+（A）\(\eta_1=\eta_2\)，\(W_1=W_2\).
+
+（B）\(\eta_2>\eta_1\)，\(W_1=W_2\).
+
+（C）\(\eta_1=\eta_2\)，\(W_1>W_2\).
+
+（D）\(\eta_1=\eta_2\)，\(W_1<W_2\).
+
+\begin{center}
+\begin{minipage}{0.75\linewidth}\centering
+\includegraphics[width=\linewidth]{thermal-04-carnot.png}
+\par{\small 两个共用高温与低温等温线的卡诺循环}
+\end{minipage}
+\end{center}
+
+（A）\(\eta_1=\eta_2\)，\(W_1=W_2\).
+
+（B）\(\eta_2>\eta_1\)，\(W_1=W_2\).
+
+（C）\(\eta_1=\eta_2\)，\(W_1>W_2\).
+
+（D）\(\eta_1=\eta_2\)，\(W_1<W_2\).
+
+\textbf{解}：选 D. 两个循环共用高温和低温等温线，故 \(\eta_1=\eta_2\). 第二个循环在高温等温线上膨胀至更大的体积，吸热更多. 由 \(W=\eta Q_{\mathrm{in}}\)，得 \(W_1<W_2\).
+
+\subsection*{5. 含二次过程的可逆循环}
+
+\textbf{题}：\(1\,\text{mol}\) 单原子理想气体经历图示的可逆循环. 过程 \(\mathrm{III}\) 满足 \(p=p_0\dfrac{V^2}{V_0^2}\)，状态 \(a\) 的温度为 \(T_0\).
+
+\begin{center}
+\begin{minipage}{0.75\linewidth}\centering
+\includegraphics[width=\linewidth]{thermal-05-pv.png}
+\par{\small 包含等体、等压和二次曲线过程的压强与体积图}
+\end{minipage}
+\end{center}
+
+（1）用 \(T_0\) 和气体常量 \(R\) 表示 \(\mathrm{I}\)、\(\mathrm{II}\)、\(\mathrm{III}\) 过程中气体吸收的热量.
+
+（2）求循环效率.
+
+\textbf{解}：由于 \(p_c=9p_0\)，由二次曲线方程得 \(V_c=3V_0\). 设气体物质的量为 \(\nu=1\,\text{mol}\)，则 \(p_0V_0=\nu RT_0\)，各状态温度依次为 \(T_0\)、\(9T_0\)、\(27T_0\).
+
+\textbf{（1）} 取气体吸热和对外做功为正，使用 \(Q=\Delta U+W\) 和 \(\Delta U=\dfrac{3}{2}\nu R\Delta T\). 过程 \(\mathrm{I}\) 的体积不变，过程 \(\mathrm{II}\) 的压强恒为 \(9p_0\)，故
+
+\[
+Q_{\mathrm{I}}=12\nu RT_0\qquad Q_{\mathrm{II}}=27\nu RT_0+9p_0(3V_0-V_0)=45\nu RT_0
+\]
+
+过程 \(\mathrm{III}\) 从 \(c\) 返回 \(a\)，故
+
+\[
+Q_{\mathrm{III}}=-39\nu RT_0+\int_{3V_0}^{V_0}p_0\dfrac{V^2}{V_0^2}\,\mathrm{d}V=-\dfrac{143}{3}\nu RT_0
+\]
+
+\textbf{（2）} 整个循环吸收的热量为 \(57\nu RT_0\)，放出的热量为 \(\dfrac{143}{3}\nu RT_0\)，于是
+
+\[
+\eta=1-\dfrac{143}{171}=\dfrac{28}{171}\approx16.4\%
+\]
+
+\subsection*{6. 氦气的等体绝热循环}
+
+\textbf{题}：\(1\,\text{mol}\) 氦气作图示的可逆循环，\(ab\)、\(cd\) 为绝热过程，\(bc\)、\(da\) 为等体过程. 已知 \(V_1=16.4\,\text{L}\)，\(V_2=32.8\,\text{L}\)，\(p_a=1\,\text{atm}\)，\(p_b=3.18\,\text{atm}\)，\(p_c=4\,\text{atm}\)，\(p_d=1.26\,\text{atm}\). 取 \(1\,\text{atm}=1.013\times10^5\,\text{Pa}\)，\(R=8.31\,\text{J}\,\text{mol}^{-1}\,\text{K}^{-1}\).
+
+\begin{center}
+\begin{minipage}{0.75\linewidth}\centering
+\includegraphics[width=\linewidth]{thermal-06-helium.png}
+\par{\small 氦气由两条绝热线和两条等体线构成的循环}
+\end{minipage}
+\end{center}
+
+（1）求 \(a\)、\(b\)、\(c\)、\(d\) 四个状态的温度.
+
+（2）求状态 \(c\) 的内能.
+
+（3）求一循环中氦气所做的净功.
+
+\textbf{解}：
+
+\textbf{（1）} 由 \(T=\dfrac{pV}{\nu R}\) 得
+
+\[
+T_a\approx400\,\text{K}\qquad T_b\approx636\,\text{K}\qquad T_c\approx800\,\text{K}\qquad T_d\approx504\,\text{K}
+\]
+
+\textbf{（2）} 氦气是单原子气体，故 \(U_c=\dfrac{3}{2}p_cV_1\approx9.97\times10^3\,\text{J}\).
+
+\textbf{（3）} 等体过程不做功. 在绝热过程中 \(W=-\Delta U\)，直接用题给的压强与体积计算可避免温度取整带来的误差.
+
+\[
+W_{\mathrm{net}}=\dfrac{3}{2}\big[(p_c-p_b)V_1-(p_d-p_a)V_2\big]\approx748\,\text{J}
+\]
+
+\subsection*{7. 三角形压强体积循环}
+
+\textbf{题}：比热容比 \(\gamma=1.40\) 的理想气体按图作循环. 已知 \(T_A=300\,\text{K}\).
+
+取 \(R=8.31\,\text{J}\,\text{mol}^{-1}\,\text{K}^{-1}\).
+
+\begin{center}
+\begin{minipage}{0.75\linewidth}\centering
+\includegraphics[width=\linewidth]{thermal-07-pv.png}
+\par{\small 由直线膨胀、等压压缩和等体升温组成的循环}
+\end{minipage}
+\end{center}
+
+（1）求 \(T_B\) 和 \(T_C\).
+
+（2）求各过程中气体吸收的净热量.
+
+\textbf{解}：
+
+\textbf{（1）} 同一份理想气体的温度与 \(pV\) 成正比. 由图中各状态的坐标得
+
+\[
+T_B=300\,\text{K}\times\dfrac{100\times6}{400\times2}=225\,\text{K}\qquad T_C=300\,\text{K}\times\dfrac{100\times2}{400\times2}=75\,\text{K}
+\]
+
+\textbf{（2）} 由 \(\nu C_V=\dfrac{\nu R}{\gamma-1}=\dfrac{20}{3}\,\text{J}\,\text{K}^{-1}\)，可求各过程的内能变化. 由图中各段曲线下方的有向面积，得 \(W_{AB}=1000\,\text{J}\)、\(W_{BC}=-400\,\text{J}\)、\(W_{CA}=0\)，代入 \(Q=\Delta U+W\) 得
+
+\[
+Q_{AB}=500\,\text{J}\qquad Q_{BC}=-1400\,\text{J}\qquad Q_{CA}=1500\,\text{J}
+\]
+
+\subsection*{8. 水蒸气的热力学循环}
+
+\textbf{题}：气缸内贮有 \(36\,\text{g}\) 水蒸气，视为刚性分子理想气体. 在图示的 \(abcda\) 循环中，\(ab\)、\(cd\) 等体，\(bc\) 等温，\(da\) 等压. 取 \(1\,\text{atm}=1.013\times10^5\,\text{Pa}\).
+
+\begin{center}
+\begin{minipage}{0.75\linewidth}\centering
+\includegraphics[width=\linewidth]{thermal-08-steam.png}
+\par{\small 水蒸气的等体、等温与等压循环}
+\end{minipage}
+\end{center}
+
+（1）求 \(da\) 过程水蒸气所做的功 \(W_{da}\).
+
+（2）求 \(ab\) 过程中水蒸气内能的增量 \(\Delta U_{ab}\).
+
+（3）求整个循环的净功.
+
+（4）求循环效率.
+
+\textbf{解}：水是非线性分子，按刚性分子处理时 \(C_V=3R\).
+
+\textbf{（1）} \(da\) 等压压缩，故
+
+\[
+W_{da}=p_a(V_a-V_d)=-5.065\times10^3\,\text{J}
+\]
+
+\textbf{（2）} \(ab\) 等体升温，由 \(\nu R\Delta T=V_a(p_b-p_a)\) 得
+
+\[
+\Delta U_{ab}=3V_a(p_b-p_a)=3.039\times10^4\,\text{J}
+\]
+
+\textbf{（3）} 两个等体过程均不做功，等温膨胀的功为 \(W_{bc}=p_bV_b\ln\dfrac{V_c}{V_b}\approx1.053\times10^4\,\text{J}\). 因此
+
+\[
+W_{\mathrm{net}}=W_{bc}+W_{da}\approx5.47\times10^3\,\text{J}
+\]
+
+\textbf{（4）} \(ab\) 与 \(bc\) 为吸热过程，分别有 \(Q_{ab}=\Delta U_{ab}\)、\(Q_{bc}=W_{bc}\). 故循环效率为
+
+\[
+\eta=\dfrac{W_{\mathrm{net}}}{Q_{ab}+Q_{bc}}\approx13.4\%
+\]
+
+\subsection*{9. 温度体积图上的循环}
+
+\textbf{题}：\(1\,\text{mol}\) 单原子理想气体按图作循环，已知 \(T_c=600\,\text{K}\)，取 \(\ln 2=0.693\).
+
+\begin{center}
+\begin{minipage}{0.75\linewidth}\centering
+\includegraphics[width=\linewidth]{thermal-09-tv.png}
+\par{\small 单原子理想气体在温度与体积图上的循环}
+\end{minipage}
+\end{center}
+
+（1）求 \(ab\)、\(bc\)、\(ca\) 各过程系统吸收的热量.
+
+（2）求一个循环中系统所做的净功.
+
+（3）求循环效率.
+
+\textbf{解}：图中 \(ab\) 的延长线过原点，故 \(T/V\) 恒定，\(ab\) 为等压过程. \(bc\) 为等体升温，\(ca\) 为等温膨胀. 由图得 \(T_a=T_c=600\,\text{K}\)、\(T_b=300\,\text{K}\).
+
+\textbf{（1）} 单原子理想气体的摩尔热容为 \(C_V=\dfrac{3}{2}R\)、\(C_p=\dfrac{5}{2}R\). 取 \(R=8.31\,\text{J}\,\text{mol}^{-1}\,\text{K}^{-1}\)，得
+
+\[
+\begin{aligned}Q_{ab}&=\nu C_p(T_b-T_a)\approx-6.23\times10^3\,\text{J}\\Q_{bc}&=\nu C_V(T_c-T_b)\approx3.74\times10^3\,\text{J}\\Q_{ca}&=\nu RT_c\ln\dfrac{V_a}{V_c}\approx3.46\times10^3\,\text{J}\end{aligned}
+\]
+
+\textbf{（2）} 一周后内能恢复到初值，故
+
+\[
+W_{\mathrm{net}}=Q_{ab}+Q_{bc}+Q_{ca}=\nu RT_c\left(\ln2-\dfrac{1}{2}\right)\approx9.62\times10^2\,\text{J}
+\]
+
+\textbf{（3）} 吸热发生在 \(bc\) 和 \(ca\)，故
+
+\[
+\eta=\dfrac{W_{\mathrm{net}}}{Q_{bc}+Q_{ca}}=\dfrac{\ln2-\dfrac{1}{2}}{\ln2+\dfrac{3}{4}}\approx13.4\%
+\]
+
+
+
+\section*{气体动理论}
+
+\subsection*{1. 压强与平均平动动能}
+
+\textbf{题}：三个容器中都装有理想气体，分子数密度之比为 \(n_1:n_2:n_3=4:2:1\)，分子平均平动动能之比为 \(\overline{\varepsilon}_1:\overline{\varepsilon}_2:\overline{\varepsilon}_3=1:2:4\). 求三者的压强之比.
+
+\textbf{解}：由 \(p=\dfrac{2}{3}n\overline{\varepsilon}\)，得 \(p_1:p_2:p_3=1:1:1\).
+
+\subsection*{2. 氧气的分子数密度与分子间距}
+
+\textbf{题}：容器内储有氧气，温度为 \(27\,{}^\circ\text{C}\)，压强为 \(1.02\times10^5\,\text{Pa}\). 假设分子均匀等距排列，求分子数密度、氧气密度、分子的平均平动动能和分子间的平均距离.
+
+\textbf{解}：取 \(T=300\,\text{K}\)，玻尔兹曼（Boltzmann）常数 \(k=1.38\times10^{-23}\,\text{J}\,\text{K}^{-1}\)，氧气的摩尔质量 \(M=0.032\,\text{kg}\,\text{mol}^{-1}\).
+
+\textbf{（1）} 分子数密度为 \(n=\dfrac{p}{kT}\approx2.46\times10^{25}\,\text{m}^{-3}\).
+
+\textbf{（2）} 氧气的密度为 \(\rho=\dfrac{pM}{RT}\approx1.31\,\text{kg}\,\text{m}^{-3}\).
+
+\textbf{（3）} 平均平动动能为 \(\overline{\varepsilon}=\dfrac{3}{2}kT=6.21\times10^{-21}\,\text{J}\).
+
+\textbf{（4）} 每个分子平均占有体积 \(\dfrac{1}{n}\)，所以平均距离为 \(d=n^{-\frac{1}{3}}\approx3.44\times10^{-9}\,\text{m}\).
+
+\subsection*{3. 波长尺度内的分子数}
+
+\textbf{题}：绿光的波长为 \(550\,\text{nm}\). 在标准状态下，以此波长为边长的立方体内有多少个理想气体分子？取 \(k=1.38\times10^{-23}\,\text{J}\,\text{K}^{-1}\).
+
+\textbf{解}：标准状态取 \(p=1.013\times10^5\,\text{Pa}\)、\(T=273.15\,\text{K}\). 设立方体边长为 \(\lambda\)，由 \(pV=NkT\) 得
+
+\[
+N=\dfrac{p\lambda^3}{kT}\approx4.47\times10^6
+\]
+
+\subsection*{4. 氦气和氢气混合后的内能}
+
+\textbf{题}：将 \(2\,\text{kg}\) 的氦气与质量为 \(M\) 的氢气混合. 平衡后，混合气体的内能为 \(4.90\times10^6\,\text{J}\)，氦分子的平均动能为 \(6\times10^{-21}\,\text{J}\). 求氢气的质量. 取 \(k=1.38\times10^{-23}\,\text{J}\,\text{K}^{-1}\)，\(R=8.31\,\text{J}\,\text{mol}^{-1}\,\text{K}^{-1}\).
+
+\textbf{解}：氦原子只有平动自由度，由 \(\dfrac{3}{2}kT=6\times10^{-21}\,\text{J}\)，得共同温度 \(T\approx290\,\text{K}\). 在此温度下按刚性双原子分子处理氢气，取氢气自由度为 \(5\). 分别以 \(\nu_{\mathrm{He}}\)、\(\nu_{\mathrm{H_2}}\) 表示两种气体的物质的量，则
+
+\[
+\nu_{\mathrm{He}}=500\,\text{mol}\qquad \left(\dfrac{3}{2}\nu_{\mathrm{He}}+\dfrac{5}{2}\nu_{\mathrm{H_2}}\right)RT=4.90\times10^6\,\text{J}
+\]
+
+解得 \(\nu_{\mathrm{H_2}}\approx514\,\text{mol}\)，所以氢气质量为 \(M\approx1.03\,\text{kg}\).
+
+\subsection*{5. 由方均根速率求阿伏伽德罗常数}
+
+\textbf{题}：质量为 \(8.5\times10^{-17}\,\text{kg}\) 的微粒悬浮在 \(27\,{}^\circ\text{C}\) 的液体中，测得微粒的方均根速率为 \(1.2\,\text{cm}\,\text{s}^{-1}\). 假定微粒的速率服从麦克斯韦（Maxwell）速率分布，求阿伏伽德罗（Avogadro）常数. 取 \(R=8.31\,\text{J}\,\text{mol}^{-1}\,\text{K}^{-1}\).
+
+\textbf{解}：设微粒质量为 \(m\)，由 \(m v_{\mathrm{rms}}^2=3kT\) 和 \(k=\dfrac{R}{N_{\mathrm A}}\) 得
+
+\[
+N_{\mathrm A}=\dfrac{3RT}{m v_{\mathrm{rms}}^2}\approx6.11\times10^{23}\,\text{mol}^{-1}
+\]
+
+\subsection*{6. 活塞两侧的气体质量}
+
+\textbf{题}：一个截面积均匀的封闭圆筒被光滑活塞分为两部分. 一侧装有 \(0.1\,\text{kg}\) 氢气，另一侧装有同温度的氧气. 要使活塞停在圆筒正中央，求氧气的质量.
+
+\textbf{解}：活塞平衡时两侧压强相等，位于正中央时两侧体积相等. 由 \(pV=\nu RT\) 可知，两侧气体物质的量相同. 氧气的摩尔质量是氢气的 \(16\) 倍，所以氧气的质量为 \(16\times0.1\,\text{kg}=1.6\,\text{kg}\).
+
+\subsection*{7. 离散速率分布}
+
+\textbf{题}：\(20\) 个质点中，速率为 \(v_0\)、\(2v_0\)、\(3v_0\)、\(4v_0\)、\(5v_0\)、\(6v_0\)、\(7v_0\) 的质点数依次为 \(2\)、\(3\)、\(5\)、\(4\)、\(3\)、\(2\)、\(1\). 求平均速率、方均根速率和最概然速率.
+
+\textbf{解}：设速率为 \(iv_0\) 的质点数为 \(n_i\)，则
+
+\[
+\overline v=\dfrac{\sum_{i=1}^{7}i n_i}{20}v_0=\dfrac{73}{20}v_0=3.65v_0
+\]
+
+对速率平方作加权平均，再开平方，得
+
+\[
+v_{\mathrm{rms}}=\sqrt{\dfrac{\sum_{i=1}^{7}i^2 n_i}{20}}\,v_0=\sqrt{\dfrac{319}{20}}\,v_0\approx3.99v_0
+\]
+
+速率为 \(3v_0\) 的质点数最多，因此最概然速率为 \(3v_0\).
+
+\subsection*{8. 连续均匀速率分布}
+
+\textbf{题}：在由 \(N\) 个粒子组成的系统中，速率处于 \(v\) 至 \(v+\mathrm{d}v\) 的粒子数满足
+
+\[
+\mathrm{d}N=\begin{cases}k\,\mathrm{d}v & 0<v<V\\0 & v>V\end{cases}
+\]
+
+其中 \(k\) 为常数.
+
+（1）画出分布函数图.
+
+（2）用 \(N\) 和 \(V\) 表示 \(k\).
+
+（3）用 \(V\) 表示算术平均速率和方均根速率.
+
+\textbf{解}：
+
+\textbf{（1）} 粒子数分布密度 \(\dfrac{\mathrm{d}N}{\mathrm{d}v}\) 在 \(0<v<V\) 上为常数 \(k\)，在 \(v>V\) 时为 \(0\)，如图所示.
+
+\begin{center}
+\begin{minipage}{0.75\linewidth}\centering
+\includegraphics[width=\linewidth]{thermal-gas-08-distribution.png}
+\par{\small 均匀速率分布的粒子数密度图}
+\end{minipage}
+\end{center}
+
+\textbf{（2）} 图线下的总面积为粒子总数，故 \(N=\int_0^V k\,\mathrm{d}v=kV\)，即 \(k=\dfrac{N}{V}\).
+
+\textbf{（3）} 以粒子数为权重计算，得
+
+\[
+\overline v=\dfrac{1}{N}\int_0^V vk\,\mathrm{d}v=\dfrac{V}{2}\qquad v_{\mathrm{rms}}=\sqrt{\dfrac{1}{N}\int_0^V v^2k\,\mathrm{d}v}=\dfrac{V}{\sqrt{3}}
+\]
+
+\subsection*{9. 由定容加热求分子自由度}
+
+\textbf{题}：容器内储有 \(1\,\text{mol}\) 气体，输入 \(2.09\times10^2\,\text{J}\) 热量后，气体温度升高 \(10\,\text{K}\). 求气体分子的自由度数目.
+
+\textbf{解}：按定容加热的理想气体模型，气体吸收的热量等于内能增量. 设参与能量均分的自由度为 \(i\)，则 \(Q=\Delta U=\dfrac{i}{2}\nu R\Delta T\)，所以
+
+\[
+i=\dfrac{2Q}{\nu R\Delta T}\approx5.03
+\]
+
+由题给数据可判定分子的自由度为 \(5\).
+
+\subsection*{10. 速率分布函数的物理意义}
+
+\textbf{题}：设气体有 \(N\) 个分子，每个分子的质量为 \(m\)，归一化的速率分布函数为 \(f(v)\). 说明下列各式的物理意义.
+
+（1）\(f(v)\,\mathrm{d}v\).
+
+（2）\(Nf(v)\,\mathrm{d}v\).
+
+（3）\(\displaystyle\int_{v_1}^{v_2}f(v)\,\mathrm{d}v\).
+
+（4）\(\displaystyle\int_{v_1}^{v_2}Nf(v)\,\mathrm{d}v\).
+
+（5）\(\displaystyle\int_{v_1}^{v_2}\dfrac{1}{2}mv^2Nf(v)\,\mathrm{d}v\).
+
+\textbf{解}：
+
+\textbf{（1）} 速率在 \([v,v+\mathrm{d}v]\) 内的分子数占总分子数的比例.
+
+\textbf{（2）} 速率在 \([v,v+\mathrm{d}v]\) 内的分子数.
+
+\textbf{（3）} 速率在 \([v_1,v_2]\) 内的分子数占总分子数的比例.
+
+\textbf{（4）} 速率在 \([v_1,v_2]\) 内的分子数.
+
+\textbf{（5）} 速率在 \([v_1,v_2]\) 内的分子的总平动动能.
+\end{document}
