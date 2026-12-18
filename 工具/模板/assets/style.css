@@ -1739,7 +1739,8 @@ html[data-theme='dark'] body.page-note .wrap > .breadcrumb {
   /* 整体改成「左目录 + 右正文」两列，不再是正文居中 + 目录悬浮右侧 */
   body.page-note .wrap.has-toc {
     display: grid;
-    grid-template-columns: 300px minmax(0, 1fr);
+    --note-toc-width: 300px;
+    grid-template-columns: var(--note-toc-width) minmax(0, 1fr);
     grid-template-rows: auto 1fr;
     column-gap: 30px;
     row-gap: 0;
@@ -1790,20 +1791,20 @@ html[data-theme='dark'] body.page-note .wrap > .breadcrumb {
 /* 目录宽度随视口微调：窄屏别把正文挤太狠，宽屏可以更宽 */
 @media (min-width: 1000px) and (max-width: 1199.98px) {
   body.page-note .wrap.has-toc {
-    grid-template-columns: 240px minmax(0, 1fr);
+    --note-toc-width: 240px;
     column-gap: 22px;
   }
   body.page-note .wrap.has-toc > .toc-desktop { font-size: 13.5px; padding: 14px 15px; }
 }
 @media (min-width: 1200px) and (max-width: 1399.98px) {
   body.page-note .wrap.has-toc {
-    grid-template-columns: 280px minmax(0, 1fr);
+    --note-toc-width: 280px;
     column-gap: 28px;
   }
 }
 @media (min-width: 1400px) {
   body.page-note .wrap.has-toc {
-    grid-template-columns: 320px minmax(0, 1fr);
+    --note-toc-width: 320px;
     column-gap: 34px;
   }
 }
@@ -1999,8 +2000,18 @@ body.page-note.note-protected:not(.note-unlocked) #to-top{display:none!important
 body.page-note .wrap.has-toc > .toc-desktop {
   padding: 0;
   overflow: visible;
+  border-radius: 18px;
+  box-shadow: none;
 }
+.toc-desktop-viewport {
+  max-height: inherit;
+  overflow: hidden;
+  border-radius: inherit;
+}
+/* 固定目录内容的排版宽度，收起时仅遮住内容而不改变侧栏高度。 */
 .toc-desktop-panel {
+  box-sizing: border-box;
+  width: calc(var(--note-toc-width) - 2px);
   max-height: inherit;
   overflow: auto;
   padding: 14px 19px 14px 15px;
@@ -2021,7 +2032,6 @@ body.page-note .wrap.has-toc > .toc-desktop {
   background: var(--bg-soft);
   border: 1px solid var(--line);
   border-radius: 999px;
-  box-shadow: var(--shadow-s);
   cursor: pointer;
 }
 .toc-toggle:hover { color: var(--brand); border-color: var(--brand); }
@@ -2036,7 +2046,9 @@ body.page-note .wrap.has-toc > .toc-desktop {
     column-gap: clamp(25px, 2.4vw, 34px);
   }
   body.page-note .wrap.has-toc.toc-is-collapsed > .toc-desktop {
-    height: min(48vh, 360px);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--bg-soft) 46%, transparent);
+    border-color: color-mix(in srgb, var(--line) 58%, transparent);
   }
-  .toc-is-collapsed .toc-desktop-panel { display: none; }
+  .toc-is-collapsed .toc-desktop-panel { visibility: hidden; }
 }

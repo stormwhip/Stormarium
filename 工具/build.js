@@ -2128,11 +2128,13 @@ async function main() {
     const tocHtml = n.toc.length ? renderTocHtml(n.toc, root) : '';
     const desktopTocHtml = tocHtml
       ? `  <aside class="toc-desktop" aria-label="页内目录">
-    <div class="toc-desktop-panel">
-      <p class="toc-desktop-title">本页目录</p>
-      <nav class="toc" id="toc-desktop-nav" aria-label="页内目录">
+    <div class="toc-desktop-viewport">
+      <div class="toc-desktop-panel">
+        <p class="toc-desktop-title">本页目录</p>
+        <nav class="toc" id="toc-desktop-nav" aria-label="页内目录">
 ${tocHtml}
-      </nav>
+        </nav>
+      </div>
     </div>
     <button class="toc-toggle" type="button" hidden aria-controls="toc-desktop-nav" aria-expanded="true" aria-label="折叠目录" title="折叠目录">
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

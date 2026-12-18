@@ -45,9 +45,9 @@
 
   function initDesktopToc() {
     var button = document.querySelector('.toc-desktop .toc-toggle');
-    var nav = document.getElementById('toc-desktop-nav');
+    var panel = document.querySelector('.toc-desktop-panel');
     var wrap = button && button.closest('.wrap.has-toc');
-    if (!button || !nav || !wrap) return;
+    if (!button || !panel || !wrap) return;
     var key = 'stormarium:desktop-toc-collapsed';
     var collapsed = false;
     try { collapsed = window.localStorage.getItem(key) === '1'; } catch (e) {}
@@ -55,7 +55,7 @@
     function render() {
       var label = collapsed ? '展开目录' : '折叠目录';
       wrap.classList.toggle('toc-is-collapsed', collapsed);
-      nav.hidden = collapsed;
+      panel.inert = collapsed;
       button.setAttribute('aria-expanded', String(!collapsed));
       button.setAttribute('aria-label', label);
       button.title = label;
