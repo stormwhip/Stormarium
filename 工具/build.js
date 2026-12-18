@@ -88,7 +88,7 @@ const NOTE_SLUGS = {
   '无机化学实验教材': 'inorganic-lab', '预科二化学笔记': 'prep2-chemistry', '预科一化学笔记': 'prep1-chemistry',
   '笔记格式说明': 'format-guide', '少年班生物实验讲义': 'biology-lab',
   '生物 I 笔记': 'biology-1', '预科二生物笔记': 'prep2-biology', '生物 II 笔记': 'biology-2',
-  '高数上期中真题-2026': 'calculus-midterm-2026', '高数上期中真题解析-2026': 'calculus-midterm-solutions-2026',
+  '2015-2025高数期末试卷': 'calculus-final-2015-2025', '2015-2025高数期末试卷解析': 'calculus-final-solutions-2015-2025',
   '数学 I 历次作业及解答': 'math1-homework', '预科二数学笔记': 'prep2-math',
   [MIT1806_NOTE_NAME]: 'mit1806', '预科二物理笔记': 'prep2-physics',
   '预科二英语笔记': 'prep2-english', '少年班结业指南-2026': 'graduation-guide-2026',
