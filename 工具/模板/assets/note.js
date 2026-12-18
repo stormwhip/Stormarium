@@ -43,8 +43,37 @@
     }
   }
 
+  function initDesktopToc() {
+    var button = document.querySelector('.toc-desktop .toc-toggle');
+    var nav = document.getElementById('toc-desktop-nav');
+    var wrap = button && button.closest('.wrap.has-toc');
+    if (!button || !nav || !wrap) return;
+    var key = 'stormarium:desktop-toc-collapsed';
+    var collapsed = false;
+    try { collapsed = window.localStorage.getItem(key) === '1'; } catch (e) {}
+
+    function render() {
+      var label = collapsed ? '展开目录' : '折叠目录';
+      wrap.classList.toggle('toc-is-collapsed', collapsed);
+      nav.hidden = collapsed;
+      button.setAttribute('aria-expanded', String(!collapsed));
+      button.setAttribute('aria-label', label);
+      button.title = label;
+    }
+
+    render();
+    button.hidden = false;
+    button.addEventListener('click', function () {
+      collapsed = !collapsed;
+      render();
+      try { window.localStorage.setItem(key, collapsed ? '1' : '0'); } catch (e) {}
+      window.dispatchEvent(new Event('resize'));
+    });
+  }
+
   function init() {
     initToTop();
+    initDesktopToc();
     /* ---- 0. Markdown / PDF 视图切换（只有两者都有才出现开关） ---- */
     /* PDF 视图由独立阅读器按需加载。 */
     var noteRoot = document.getElementById('note-root');
