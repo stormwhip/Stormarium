@@ -17,6 +17,10 @@ console.log('404、页脚和目录校验通过：' + version);
 
 const locked = get('notes/math/mit1806.html');
 const mathList = get('subjects/math.html');
+const mathCards = [...mathList.matchAll(/href="\.\.\/notes\/math\/([^"]+)\.html"/g)].map(m => m[1]);
+assert.deepStrictEqual(mathCards.slice(-4), [
+  'math1-homework', 'calculus-final-2015-2025', 'calculus-final-solutions-2015-2025', 'mit1806'
+], '数学目录必须依次显示作业、期末试卷、期末解析、MIT 18.06');
 const otherNote = get('notes/math/prep2-math.html');
 const lockClient = get('assets/note-lock.js');
 assert(mathList.includes('aria-label="已锁定"'), 'MIT 18.06 目录项缺少锁图标');

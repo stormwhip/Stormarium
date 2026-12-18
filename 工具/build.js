@@ -1669,7 +1669,7 @@ async function main() {
     const sa = SUBJECT_ORDER.indexOf(a.subject);
     const sb = SUBJECT_ORDER.indexOf(b.subject);
     if (sa !== sb) return sa - sb;
-    return noteOrderIndex(a.subject, a.title) - noteOrderIndex(b.subject, b.title);
+    return noteOrderIndex(a.subject, a.folderName) - noteOrderIndex(b.subject, b.folderName);
   });
   ok(`有效笔记 ${live.length} 篇（学科顺序：${SUBJECT_ORDER.join(' → ')}）`);
   // Validate optional metadata before clearing the previous successful site.
