@@ -27,6 +27,12 @@ for (const file of notes) {
     const text = lines[i];
     const line = i + 1;
 
+    const bullet = /^(> )?- \S/.exec(text);
+    const previousBullet = /^(> )?- \S/.exec(lines[i - 1] || '');
+    if (bullet && previousBullet && bullet[1] === previousBullet[1]) {
+      report(file, line, '相邻无序列表条目之间缺少空行');
+    }
+
     if (/[ \t]+$/.test(text)) report(file, line, '行尾存在多余空格');
     if (text.includes('。')) report(file, line, '句末使用中文句号');
     if (/<br\s*\/?>/i.test(text)) report(file, line, '存在 HTML 换行标签');

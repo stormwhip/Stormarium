@@ -1558,7 +1558,7 @@ async function main() {
       n.frontSummary = String(meta.summary || '').trim();
     } else {
       // 只有 PDF 的笔记：标题用笔记文件夹名，没有 Markdown 正文
-      n.title = n.folderName;
+      n.title = n.folderName.replace(/^2015-2025(?=高数期末试卷(?:解析)?$)/, '2015-2025 ');
       n.tags = [];
       n.pinned = false;
       n.draft = false;
@@ -2128,19 +2128,17 @@ async function main() {
     const tocHtml = n.toc.length ? renderTocHtml(n.toc, root) : '';
     const desktopTocHtml = tocHtml
       ? `  <aside class="toc-desktop" aria-label="页内目录">
-    <div class="toc-desktop-head">
+    <div class="toc-desktop-panel">
       <p class="toc-desktop-title">本页目录</p>
-      <button class="toc-toggle" type="button" hidden aria-controls="toc-desktop-nav" aria-expanded="true" aria-label="折叠目录" title="折叠目录">
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3.5" y="5" width="17" height="14" rx="2"/>
-          <path d="M9 5v14"/>
-          <path class="toc-toggle-chevron" d="m15.5 9-3 3 3 3"/>
-        </svg>
-      </button>
-    </div>
-    <nav class="toc" id="toc-desktop-nav" aria-label="页内目录">
+      <nav class="toc" id="toc-desktop-nav" aria-label="页内目录">
 ${tocHtml}
-    </nav>
+      </nav>
+    </div>
+    <button class="toc-toggle" type="button" hidden aria-controls="toc-desktop-nav" aria-expanded="true" aria-label="折叠目录" title="折叠目录">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path class="toc-toggle-chevron" d="m14 6-6 6 6 6"/>
+      </svg>
+    </button>
   </aside>`
       : '';
     const mobileTocHtml = tocHtml

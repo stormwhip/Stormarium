@@ -1994,41 +1994,49 @@ body.page-note.note-protected:not(.note-unlocked) #to-top{display:none!important
 @media(max-width:720px){.note-lock-gate{margin:30px auto 52px}.note-lock-card{padding:30px 22px 26px;border-radius:12px}.note-lock-heading{font-size:19px}.note-title .note-lock-icon{width:19px;height:19px}}
 @media(prefers-reduced-motion:reduce){.note-lock-submit,.note-lock-input-wrap{transition:none}.note-lock-submit:hover{transform:none}}
 
-/* 笔记桌面目录：折叠后保留可聚焦的恢复按钮，正文获得更多宽度。 */
-.toc-desktop-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+
+/* 目录内容独立滚动；侧栏右缘的按钮始终居中，不跟着目录项滚动。 */
+body.page-note .wrap.has-toc > .toc-desktop {
+  padding: 0;
+  overflow: visible;
 }
-.toc-desktop-head .toc-desktop-title { margin: 0; }
+.toc-desktop-panel {
+  max-height: inherit;
+  overflow: auto;
+  padding: 14px 19px 14px 15px;
+  border-radius: inherit;
+}
 .toc-toggle:not([hidden]) {
-  display: inline-grid;
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: -14px;
+  transform: translateY(-50%);
+  display: grid;
   place-items: center;
-  flex: 0 0 auto;
-  width: 36px;
-  height: 36px;
+  width: 28px;
+  height: 44px;
   padding: 0;
   color: var(--text-soft);
-  background: var(--bg);
+  background: var(--bg-soft);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-s);
   cursor: pointer;
 }
 .toc-toggle:hover { color: var(--brand); border-color: var(--brand); }
 .toc-toggle:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .toc-toggle[aria-expanded="false"] .toc-toggle-chevron {
   transform: scaleX(-1);
-  transform-origin: 14px 12px;
+  transform-origin: center;
 }
 @media (min-width: 1000px) {
   body.page-note .wrap.has-toc.toc-is-collapsed {
-    grid-template-columns: 52px minmax(0, 1fr);
-    column-gap: clamp(12px, 2vw, 24px);
+    grid-template-columns: 20px minmax(0, 1fr);
+    column-gap: clamp(25px, 2.4vw, 34px);
   }
   body.page-note .wrap.has-toc.toc-is-collapsed > .toc-desktop {
-    padding: 7px;
-    overflow: visible;
+    height: min(48vh, 360px);
   }
-  .toc-is-collapsed .toc-desktop-title { display: none; }
+  .toc-is-collapsed .toc-desktop-panel { display: none; }
 }
