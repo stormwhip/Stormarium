@@ -363,6 +363,85 @@ r_k=\dfrac{(2k-1)\lambda}{4\tan\theta}\approx\dfrac{(2k-1)\lambda}{4\theta}
 e=\dfrac{\lambda_1\lambda_2}{2n(\lambda_1-\lambda_2)}\approx673\,\text{nm}=0.673\,\mu\text{m}
 \]
 
+\section*{光的衍射}
+
+\Needspace{5\baselineskip}
+\subsection*{1. 菲涅耳衍射与夫琅禾费衍射}
+
+\textbf{题}：按光源和观察点到障碍物的距离，衍射可分为菲涅耳衍射和夫琅禾费衍射. 简述二者的区别.
+
+\textbf{解}：菲涅耳（Fresnel）衍射为近场衍射，光源或观察屏离障碍物不够远，计算时不能忽略波面的曲率. 夫琅禾费（Fraunhofer）衍射为远场衍射，入射光可近似视为平行光，观察对应于远场的角分布；实验中也可用透镜准直，并在会聚透镜的后焦平面上观察.
+
+\Needspace{5\baselineskip}
+\subsection*{2. 缝宽对双缝衍射图样的影响}
+
+\textbf{题}：双缝中心间距 \(d\) 不变，将两条缝的宽度 \(a\) 略为加宽. 单缝衍射中央主极大条纹的宽度及其中所含的干涉条纹数目如何变化？说明理由.
+
+\textbf{解}：衍射包络的两条一级暗纹满足 \(\sin\theta=\pm\dfrac{\lambda}{a}\)，所以 \(a\) 增大时中央明纹变窄. 干涉主极大满足 \(d\sin\theta=m\lambda\)，因此条纹间距不变. 中央明纹内的干涉级次满足 \(|m|<\dfrac{d}{a}\)，故条纹数不会增加；当某级亮纹到达包络暗纹或移到中央明纹外时，条纹数减少.
+
+\Needspace{5\baselineskip}
+\subsection*{3. 单缝中央明纹与第二级暗纹}
+
+\textbf{题}：波长为 \(\lambda=632.8\,\text{nm}\) 的氦氖激光垂直照射宽度为 \(a=0.15\,\text{mm}\) 的单缝. 缝后透镜焦距为 \(f=50\,\text{cm}\)，观察屏位于其后焦平面.
+
+（1）求中央明纹的角宽度和线宽度.
+
+（2）求第二级暗纹的衍射角.
+
+（3）若换成波长为 \(\lambda'=450\,\text{nm}\) 的蓝光，中央明纹的宽度如何变化？
+
+\textbf{解}：单缝暗纹满足 \(a\sin\theta_k=k\lambda\)（\(k=\pm1,\pm2,\ldots\)）.
+
+\textbf{（1）} 中央明纹位于两条一级暗纹之间，故全角宽和线宽分别为
+
+\[
+\Delta\theta=2\arcsin\!\left(\dfrac{\lambda}{a}\right)\approx8.44\times10^{-3}\,\text{rad}\qquad \Delta x=2f\tan\!\left(\dfrac{\Delta\theta}{2}\right)\approx4.22\,\text{mm}
+\]
+
+\textbf{（2）} 第二级暗纹位于 \(\theta=\pm\arcsin\!\left(\dfrac{2\lambda}{a}\right)\approx\pm8.44\times10^{-3}\,\text{rad}\).
+
+\textbf{（3）} 小角度下 \(\Delta\theta\approx\dfrac{2\lambda}{a}\)、\(\Delta x\approx\dfrac{2f\lambda}{a}\)，均与波长成正比. 换成蓝光后，角宽约为 \(6.00\times10^{-3}\,\text{rad}\)，线宽约为 \(3.00\,\text{mm}\)，均缩至原来的 \(71.1\%\).
+
+\Needspace{5\baselineskip}
+\subsection*{4. 双缝的干涉条纹间距与中央明纹内的级次}
+
+\textbf{题}：双缝中心间距为 \(d=0.50\,\text{mm}\)，每条缝的宽度为 \(a=0.10\,\text{mm}\)，用波长 \(\lambda=500\,\text{nm}\) 的单色光垂直照射.
+
+（1）求双缝干涉条纹间距.
+
+（2）求单缝衍射中央明纹内的干涉主极大数目.
+
+\textbf{解}：
+
+\textbf{（1）} 由 \(d\sin\theta_m=m\lambda\)，相邻亮纹的 \(\sin\theta\) 之差为 \(\dfrac{\lambda}{d}=1.00\times10^{-3}\)；近轴角间距为 \(1.00\,\text{mrad}\). 若屏到双缝的距离为 \(L\)，线间距为 \(\Delta x\approx\dfrac{L\lambda}{d}=1.00\times10^{-3}L\). 题目未给 \(L\)，不能确定线间距的数值.
+
+\textbf{（2）} 中央明纹的范围是 \(|\sin\theta|<\dfrac{\lambda}{a}\)，故干涉级次须满足 \(|m|<\dfrac{d}{a}=5\). \(m=\pm5\) 恰与一级衍射暗纹重合而缺级，中央明纹内共有 \(9\) 条干涉亮纹（\(m=0,\pm1,\pm2,\pm3,\pm4\)）.
+
+\Needspace{5\baselineskip}
+\subsection*{5. 光栅级次、角色散与分辨本领}
+
+\textbf{题}：每毫米刻有 \(500\) 条刻线的光栅受到波长为 \(\lambda=589\,\text{nm}\) 的钠黄光垂直照射.
+
+（1）求光栅常数 \(d\).
+
+（2）求理论上能观察到的最高衍射级次.
+
+（3）若光栅可用宽度为 \(W=3\,\text{cm}\)，求钠黄光 D 双线（\(\lambda_1=589.0\,\text{nm}\)、\(\lambda_2=589.6\,\text{nm}\)）在第二级光谱中的角色散和分辨本领，并判断能否分辨这两条谱线.
+
+\textbf{解}：
+
+\textbf{（1）} \(d=\dfrac{1\,\text{mm}}{500}=2.00\,\mu\text{m}\).
+
+\textbf{（2）} 由 \(d\sin\theta=m\lambda\) 及 \(|\sin\theta|\leqslant1\)，得 \(|m|\leqslant\dfrac{d}{\lambda}\approx3.40\)，故最高为第三级.
+
+\textbf{（3）} 取平均波长 \(\overline{\lambda}=589.3\,\text{nm}\)，第二级有 \(\sin\theta=\dfrac{2\overline{\lambda}}{d}=0.5893\). 对光栅方程求导，得
+
+\[
+\dfrac{\mathrm{d}\theta}{\mathrm{d}\lambda}=\dfrac{2}{d\cos\theta}\approx1.24\times10^{-3}\,\text{rad}\,\text{nm}^{-1}
+\]
+
+若可用宽度全部受光，刻线数 \(N=\dfrac{W}{d}=1.50\times10^4\)，第二级分辨本领 \(R=2N=3.00\times10^4\). 最小可分辨波长差 \(\dfrac{\overline{\lambda}}{R}\approx0.0196\,\text{nm}<\lambda_2-\lambda_1=0.6\,\text{nm}\)，故能分辨.
+
 \section*{热力学}
 
 \subsection*{1. 理想气体循环中的吸热与放热}
