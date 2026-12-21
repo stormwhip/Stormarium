@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="320" viewBox="0 0 460 320" role="img" aria-labelledby="title">
+  <title id="title">Parallelepiped spanned by a, b and c, with perpendicular height h</title>
+  <defs>
+    <marker id="ab" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#196ab3"/></marker>
+    <marker id="c" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#ad4a18"/></marker>
+  </defs>
+  <rect x="1" y="1" width="458" height="318" rx="18" fill="#f8fafc" stroke="#dbe5ef"/>
+  <path d="M62 259L260 259L353 185L155 185Z" fill="#d8ebfe" stroke="#7eabd3" stroke-width="1.5"/>
+  <path d="M134 135L332 135L425 61L227 61Z" fill="#eef4fb" stroke="#66788d" stroke-width="1.7"/>
+  <path d="M260 259L332 135M353 185L425 61" fill="none" stroke="#66788d" stroke-width="1.7"/>
+  <path d="M155 185L227 61" fill="none" stroke="#66788d" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <path d="M134 135V222M134 211H145V222H134" fill="none" stroke="#46576a" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <path d="M62 259H260M62 259L155 185" fill="none" stroke="#196ab3" stroke-width="2.4" marker-end="url(#ab)"/>
+  <path d="M62 259L134 135" fill="none" stroke="#ad4a18" stroke-width="2.4" marker-end="url(#c)"/>
+  <g font-family="Georgia, serif" font-weight="bold" font-style="italic" font-size="23">
+    <text x="165" y="285" fill="#196ab3">a</text><text x="149" y="205" fill="#196ab3">b</text><text x="91" y="186" fill="#ad4a18">c</text><text x="146" y="169" fill="#46576a">h</text>
+  </g>
+  <text x="39" y="280" fill="#263548" font-family="Georgia, serif" font-style="italic" font-size="21">O</text>
+</svg>

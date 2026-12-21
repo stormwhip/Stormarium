@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="265" viewBox="0 0 410 265" role="img" aria-labelledby="title">
+  <title id="title">Right-handed axes and unit vectors</title>
+  <defs>
+    <marker id="axis" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#475569"/></marker>
+    <marker id="unit" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#196ab3"/></marker>
+  </defs>
+  <rect x="1" y="1" width="408" height="263" rx="18" fill="#f8fafc" stroke="#dbe5ef"/>
+  <g stroke="#475569" stroke-width="1.8" marker-end="url(#axis)">
+    <path d="M167 154L64 222"/><path d="M167 154H350"/><path d="M167 154V36"/>
+  </g>
+  <g stroke="#196ab3" stroke-width="2.6" marker-end="url(#unit)">
+    <path d="M167 154L135 175"/><path d="M167 154H222"/><path d="M167 154V107"/>
+  </g>
+  <circle cx="167" cy="154" r="3" fill="#263548"/>
+  <g fill="#263548" font-family="Georgia, serif" font-style="italic" font-size="21">
+    <text x="144" y="146">O</text><text x="49" y="239">x</text><text x="361" y="162">y</text><text x="173" y="34">z</text>
+  </g>
+  <g fill="#196ab3" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="21">
+    <text x="139" y="196">i</text><text x="220" y="180">j</text><text x="180" y="111">k</text>
+  </g>
+</svg>
