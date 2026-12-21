@@ -1,9 +1,9 @@
-\documentclass[11pt,a4paper,fontset=windows]{ctexart}
+\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
 \usepackage{amsmath,amssymb,geometry,needspace}
 % Match example.pdf: measured horizontal text boundaries and footer position.
 \geometry{left=108bp,right=108bp,top=72bp,bottom=108.58bp}
-\setCJKmainfont[AutoFakeBold=2]{KaiTi}
-\setCJKsansfont[AutoFakeBold=2]{KaiTi}
+\setCJKmainfont[AutoFakeBold=2]{FandolKai-Regular}
+\setCJKsansfont[AutoFakeBold=2]{FandolKai-Regular}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3pt}
 \linespread{1.08}
@@ -12,136 +12,64 @@
 \setlength{\belowdisplayskip}{6pt}
 \pagestyle{plain}
 \begin{document}
-\newCJKfontfamily\titlefont[AutoFakeBold=2]{SimSun}
+\newCJKfontfamily\titlefont[AutoFakeBold=2]{FandolSong-Regular}
 \begin{center}\LARGE\titlefont\bfseries 数学 I 历次作业及解答\end{center}\vspace{0.3em}
-
-\section*{1. \(\displaystyle\lim_{x\to0}\frac{\tan x-\sin x}{x^3}\)}
-
-利用 \(\sin x\sim x\)、\(1-\cos x\sim \frac{x^2}{2}\)，先变形得
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\section*{\texorpdfstring{1. \(\displaystyle\lim_{x\to0}\frac{\tan x-\sin x}{x^3}\)}{1. \textbackslash displaystyle\textbackslash lim\_\{x\textbackslash to0\}\textbackslash frac\{\textbackslash tan x-\textbackslash sin x\}\{x\^{}3\}}}\label{displaystylelim_xto0fractan-x-sin-xx3}
 
 \[
-\frac{\tan x-\sin x}{x^3}
-=\frac{\sin x(1-\cos x)}{x^3\cos x}
-\longrightarrow\boxed{\frac12}.
+\frac{\tan x-\sin x}{x^3}=\frac{\sin x}{x}\cdot\frac{1-\cos x}{x^2}\cdot\frac1{\cos x}\longrightarrow\boxed{\frac12}.
 \]
 
 \par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
-\section*{2. \(\displaystyle\lim_{x\to0}\frac{(x+1)\sin5x}{\tan2x}\)}
 
-由 \(\sin5x\sim5x\)、\(\tan2x\sim2x\)，得
+\section*{\texorpdfstring{2. \(\displaystyle\lim_{x\to0}\frac{(x+1)\sin5x}{\tan2x}\)}{2. \textbackslash displaystyle\textbackslash lim\_\{x\textbackslash to0\}\textbackslash frac\{(x+1)\textbackslash sin5x\}\{\textbackslash tan2x\}}}\label{displaystylelim_xto0fracx1sin5xtan2x}
+
+由 \(\sin5x\sim5x\)、\(\tan2x\sim2x\)，原式 \(\to\boxed{5/2}\)。
+
+\par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
+
+\section*{\texorpdfstring{3. \(\displaystyle\lim_{x\to0}\frac{\sqrt[3]{1+5x^2}-1}{\ln(1+x)\arctan(\frac{x}{2})}\)}{3. \textbackslash displaystyle\textbackslash lim\_\{x\textbackslash to0\}\textbackslash frac\{\textbackslash sqrt{[}3{]}\{1+5x\^{}2\}-1\}\{\textbackslash ln(1+x)\textbackslash arctan(\textbackslash frac\{x\}\{2\})\}}}\label{displaystylelim_xto0fracsqrt315x2-1ln1xarctanfracx2}
+
+分子 \(\sim5x^2/3\)，分母 \(\sim x^2/2\)，原式 \(\to\boxed{10/3}\)。
+
+\par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
+
+\section*{\texorpdfstring{4. \(\displaystyle\lim_{x\to0}\left[(1+\sin^2x)^{\frac{\ln(1+x)}{1-\cos x}}-1\right]\)}{4. \textbackslash displaystyle\textbackslash lim\_\{x\textbackslash to0\}\textbackslash left{[}(1+\textbackslash sin\^{}2x)\^{}\{\textbackslash frac\{\textbackslash ln(1+x)\}\{1-\textbackslash cos x\}\}-1\textbackslash right{]}}}\label{displaystylelim_xto0left1sin2xfracln1x1-cos-x-1right}
+
+令 \(u=\ln(1+x)\ln(1+\sin^2x)/(1-\cos x)\sim 2x\to0\)，原式 \(e^u-1\to\boxed{0}\)。
+
+\par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
+
+\section*{\texorpdfstring{5. \(\displaystyle\lim_{x\to1}\frac{\ln\cos(x-1)}{1-\sin(\frac{\pi x}{2})}\)}{5. \textbackslash displaystyle\textbackslash lim\_\{x\textbackslash to1\}\textbackslash frac\{\textbackslash ln\textbackslash cos(x-1)\}\{1-\textbackslash sin(\textbackslash frac\{\textbackslash pi x\}\{2\})\}}}\label{displaystylelim_xto1fraclncosx-11-sinfracpi-x2}
+
+令 \(t=x-1\)。分子 \(\ln\cos t\sim-t^2/2\)，分母 \(1-\cos(\pi t/2)\sim\pi^2 t^2/8\)，故极限为 \(\boxed{-4/\pi^2}\)。
+
+\par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
+
+\section*{\texorpdfstring{6. \(\displaystyle\lim_{x\to+\infty}\left(x+\sqrt{1+x^2}\right)^{\frac{1}{x}}\)}{6. \textbackslash displaystyle\textbackslash lim\_\{x\textbackslash to+\textbackslash infty\}\textbackslash left(x+\textbackslash sqrt\{1+x\^{}2\}\textbackslash right)\^{}\{\textbackslash frac\{1\}\{x\}\}}}\label{displaystylelim_xtoinftyleftxsqrt1x2rightfrac1x}
+
+当 \(x\ge1\) 时，\(0<\ln(x+\sqrt{1+x^2})/x\le\ln(3x)/x\to0\)，故原式趋于 \(\boxed{1}\)。
+
+\par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
+
+\section*{\texorpdfstring{7. \(\displaystyle\lim_{n\to\infty}\left(\frac1{n^2+1}+\frac2{n^2+2}+\cdots+\frac n{n^2+n}\right)\)}{7. \textbackslash displaystyle\textbackslash lim\_\{n\textbackslash to\textbackslash infty\}\textbackslash left(\textbackslash frac1\{n\^{}2+1\}+\textbackslash frac2\{n\^{}2+2\}+\textbackslash cdots+\textbackslash frac n\{n\^{}2+n\}\textbackslash right)}}\label{displaystylelim_ntoinftyleftfrac1n21frac2n22cdotsfrac-nn2nright}
+
+记括号内的和为 \(S_n\)。逐项以 \(n^2+n\)、\(n^2+1\) 代替分母，得
 
 \[
-\lim_{x\to0}\frac{(x+1)\sin5x}{\tan2x}
-=\lim_{x\to0}(x+1)\frac{5x}{2x}
-=\boxed{\frac52}.
+\frac12=\frac{\sum_{k=1}^n k}{n^2+n}\le S_n\le\frac{\sum_{k=1}^n k}{n^2+1}\longrightarrow\frac12.
 \]
 
 \par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
-\section*{3. \(\displaystyle\lim_{x\to0}\frac{\sqrt[3]{1+5x^2}-1}{\ln(1+x)\arctan(\frac{x}{2})}\)}
 
-因为
+\section*{\texorpdfstring{8. 求三次函数 \(Q(x)=ax^3+bx^2+cx+d\) 的拐点。}{8. 求三次函数 Q(x)=ax\^{}3+bx\^{}2+cx+d 的拐点。}}\label{ux6c42ux4e09ux6b21ux51fdux6570-qxax3bx2cxd-ux7684ux62d0ux70b9}
 
-\[
-\sqrt[3]{1+5x^2}-1\sim\frac53x^2,\qquad
-\ln(1+x)\sim x,\qquad \arctan(\frac{x}{2})\sim\frac{x}{2},
-\]
-
-所以原极限为 \(\displaystyle\frac{\frac{5}{3}}{\frac{1}{2}}=\boxed{\frac{10}{3}}\)。
+\(Q''(x)=6ax+2b\) 在 \(x_*=-b/(3a)\) 两侧异号，故拐点为 \(\boxed{(x_*,Q(x_*))}\)。
 
 \par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
-\section*{4. \(\displaystyle\lim_{x\to0}\left[(1+\sin^2x)^{\frac{\ln(1+x)}{1-\cos x}}-1\right]\)}
 
-令 \(\displaystyle u=\frac{\ln(1+x)\ln(1+\sin^2x)}{1-\cos x}\)。由
-
-\[
-\ln(1+x)\sim x,\qquad
-\ln(1+\sin^2x)\sim\sin^2x\sim x^2,\qquad
-1-\cos x\sim\frac{x^2}{2},
-\]
-
-得 \(u\sim2x\to0\)。于是原式 \(=e^u-1\sim u\to\boxed{0}\)。
-
-\par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
-\section*{5. \(\displaystyle\lim_{x\to1}\frac{\ln\cos(x-1)}{1-\sin(\frac{\pi x}{2})}\)}
-
-令 \(t=x-1\to0\)，则
-
-\[
-\ln\cos t=\ln\bigl[1+(\cos t-1)\bigr]
-\sim\cos t-1\sim-\frac{t^2}{2},
-\]
-
-\[
-1-\sin(\frac{\pi x}{2})=1-\cos(\frac{\pi t}{2})
-\sim\frac{\pi^2t^2}{8}.
-\]
-
-故原极限为 \(\displaystyle\frac{-\frac{1}{2}}{\frac{\pi^2}{8}}=\boxed{-\frac4{\pi^2}}\)。
-
-\par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
-\section*{6. \(\displaystyle\lim_{x\to+\infty}\left(x+\sqrt{1+x^2}\right)^{\frac{1}{x}}\)}
-
-\textbf{方法一：} 令 \(t=\frac{1}{x}\to0^+\)，记原式为 \(y\)。由
-
-\[
-\delta=\frac{\sqrt{1+t^2}-1}{2}\sim\frac{t^2}{4},\qquad
-\ln(1+\delta)\sim\delta\sim\frac{t^2}{4},
-\]
-
-得
-
-\[
-\ln y=t\ln\frac{1+\sqrt{1+t^2}}{t}
-=t\ln\frac2t+t\ln(1+\delta)\longrightarrow0.
-\]
-
-这里用到基本极限 \(t\ln t\to0\)（\(t\to0^+\)）。因此 \(y\to\boxed{1}\)。
-
-\textbf{方法二：} 当 \(x\ge1\) 时，\(1<x+\sqrt{1+x^2}\le3x\)。利用 \(\ln v\le v-1\)（\(v>0\)），有
-
-\[
-0\le\frac{\ln(x+\sqrt{1+x^2})}{x}
-\le\frac{\ln(3x)}{x}
-=\frac{2\ln\sqrt{3x}}{x}
-\le\frac{2(\sqrt{3x}-1)}{x}\longrightarrow0.
-\]
-
-因此，\(\ln y\to0\)，故 \(y\to\boxed{1}\)。
-
-\par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
-\section*{7. \(\displaystyle\lim_{n\to\infty}\left(\frac1{n^2+1}+\frac2{n^2+2}+\cdots+\frac n{n^2+n}\right)\)}
-
-记括号内的和为 \(S_n\)。当 \(1\le k\le n\) 时，
-
-\[
-\frac{k}{n^2+n}\le\frac{k}{n^2+k}\le\frac{k}{n^2+1}.
-\]
-
-求和并利用 \(\displaystyle\sum_{k=1}^n k=\frac{n(n+1)}2\)，得
-
-\[
-\frac12\le S_n\le\frac{n(n+1)}{2(n^2+1)}\longrightarrow\frac12.
-\]
-
-因此，原极限为 \(\boxed{\frac12}\)。
-\par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
-\section*{8. 求三次函数 \(Q(x)=ax^3+bx^2+cx+d\) 的拐点。}
-
-因为 \(a\ne0\)，且
-
-\[
-Q'(x)=3ax^2+2bx+c,\qquad Q''(x)=6ax+2b,
-\]
-
-令 \(Q''(x)=0\)，得 \(\displaystyle x_*=-\frac{b}{3a}\)。由于
-\(Q''(x)=6a(x-x_*)\) 在 \(x_*\) 两侧异号，故拐点为
-
-\[
-\boxed{\left(-\frac{b}{3a},\ Q\!\left(-\frac{b}{3a}\right)\right)}.
-\]
-
-\par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
-\section*{9. 求圆的曲率半径，其中}
+\section*{9. 求圆的曲率半径，其中}\label{ux6c42ux5706ux7684ux66f2ux7387ux534aux5f84ux5176ux4e2d}
 
 \[
 \begin{cases}
@@ -151,16 +79,7 @@ y=y_0+R\sin\theta,
 \qquad R>0.
 \]
 
-对 \(\theta\) 求导，得
-
-\[
-\begin{aligned}
-x'&=-R\sin\theta,& y'&=R\cos\theta,\\
-x''&=-R\cos\theta,& y''&=-R\sin\theta.
-\end{aligned}
-\]
-
-因此曲率半径为
+由参数方程得 \((x')^2+(y')^2=R^2\)、\(x'y''-y'x''=R^2\)，故
 
 \[
 \rho=\frac{\bigl[(x')^2+(y')^2\bigr]^{\frac32}}
@@ -168,34 +87,22 @@ x''&=-R\cos\theta,& y''&=-R\sin\theta.
 =\frac{(R^2)^{\frac32}}{R^2}
 =\boxed{R}.
 \]
-\par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
-\section*{10. \(\displaystyle\lim_{n\to\infty}n\left(\arctan n-\frac\pi2\right)\)}
-
-由 \(n>0\) 时 \(\arctan n+\arctan\frac1n=\frac\pi2\)，得
-
-\[
-n\left(\arctan n-\frac\pi2\right)
-=-\frac{\arctan(1/n)}{1/n}\longrightarrow\boxed{-1}.
-\]
 
 \par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
-\section*{11. \(\displaystyle\lim_{n\to\infty}\left[\frac{(1+\frac1n)^n}{e}\right]^n\)}
 
-记原式为 \(a_n>0\)。利用 \(\ln(1+t)=t-\frac{t^2}{2}+O(t^3)\)（\(t\to0\)），得
+\section*{\texorpdfstring{10. \(\displaystyle\lim_{n\to\infty}n\left(\arctan n-\frac\pi2\right)\)}{10. \textbackslash displaystyle\textbackslash lim\_\{n\textbackslash to\textbackslash infty\}n\textbackslash left(\textbackslash arctan n-\textbackslash frac\textbackslash pi2\textbackslash right)}}\label{displaystylelim_ntoinftynleftarctan-n-fracpi2right}
 
-\[
-\begin{aligned}
-\ln a_n
-&=n\left[n\ln\left(1+\frac1n\right)-1\right]\\
-&=n\left[-\frac1{2n}+O\left(\frac1{n^2}\right)\right]
-\longrightarrow-\frac12.
-\end{aligned}
-\]
-
-因此原极限为 \(\boxed{e^{-1/2}}\)。
+由 \(\arctan n+\arctan(1/n)=\pi/2\)，原式为 \(-\arctan(1/n)/(1/n)\to\boxed{-1}\)。
 
 \par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
-\section*{12. \(\displaystyle\lim_{n\to\infty}\frac{n^{100}\ln^{10}n}{2^n}\)}
+
+\section*{\texorpdfstring{11. \(\displaystyle\lim_{n\to\infty}\left[\frac{(1+\frac1n)^n}{e}\right]^n\)}{11. \textbackslash displaystyle\textbackslash lim\_\{n\textbackslash to\textbackslash infty\}\textbackslash left{[}\textbackslash frac\{(1+\textbackslash frac1n)\^{}n\}\{e\}\textbackslash right{]}\^{}n}}\label{displaystylelim_ntoinftyleftfrac1frac1nnerightn}
+
+记原式括号的 \(n\) 次方为 \(a_n\)，则 \(\ln a_n=n[n\ln(1+1/n)-1]=-1/2+O(1/n)\)，故 \(a_n\to\boxed{e^{-1/2}}\)。
+
+\par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
+
+\section*{\texorpdfstring{12. \(\displaystyle\lim_{n\to\infty}\frac{n^{100}\ln^{10}n}{2^n}\)}{12. \textbackslash displaystyle\textbackslash lim\_\{n\textbackslash to\textbackslash infty\}\textbackslash frac\{n\^{}\{100\}\textbackslash ln\^{}\{10\}n\}\{2\^{}n\}}}\label{displaystylelim_ntoinftyfracn100ln10n2n}
 
 令 \(a_n=\frac{n^{100}\ln^{10}n}{2^n}\)（\(n\ge2\)），则
 
@@ -206,11 +113,11 @@ n\left(\arctan n-\frac\pi2\right)
 \longrightarrow\frac12<1.
 \]
 
-取 \(\frac12<q<1\)，则存在 \(N\)，使 \(n\ge N\) 时 \(a_{n+1}\le q a_n\)，从而
-\(0<a_n\le a_Nq^{n-N}\to0\)。故原极限为 \(\boxed{0}\)。
+因此对充分大的 \(n\)，\(a_{n+1}\le qa_n\)（\(1/2<q<1\)），故 \(a_n\to\boxed{0}\)。
 
 \par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
-\section*{13. \(\displaystyle\lim_{n\to\infty}\frac{2^n\cdot(n!)\cdot\ln^{10}n}{n^n}\)}
+
+\section*{\texorpdfstring{13. \(\displaystyle\lim_{n\to\infty}\frac{2^n\cdot(n!)\cdot\ln^{10}n}{n^n}\)}{13. \textbackslash displaystyle\textbackslash lim\_\{n\textbackslash to\textbackslash infty\}\textbackslash frac\{2\^{}n\textbackslash cdot(n!)\textbackslash cdot\textbackslash ln\^{}\{10\}n\}\{n\^{}n\}}}\label{displaystylelim_ntoinftyfrac2ncdotncdotln10nnn}
 
 令 \(b_n=\frac{2^n\cdot(n!)\cdot\ln^{10}n}{n^n}\)（\(n\ge2\)），则
 
@@ -223,10 +130,11 @@ n\left(\arctan n-\frac\pi2\right)
 \end{aligned}
 \]
 
-由第 12 题的几何数列估计可知 \(b_n\to0\)，故原极限为 \(\boxed{0}\)。
+同第 12 题，\(b_n\to\boxed{0}\)。
 
 \par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
-\section*{14. \(\displaystyle\lim_{n\to\infty}\frac{n^n(n+1)^{10}}{3^n n!}\)}
+
+\section*{\texorpdfstring{14. \(\displaystyle\lim_{n\to\infty}\frac{n^n(n+1)^{10}}{3^n n!}\)}{14. \textbackslash displaystyle\textbackslash lim\_\{n\textbackslash to\textbackslash infty\}\textbackslash frac\{n\^{}n(n+1)\^{}\{10\}\}\{3\^{}n n!\}}}\label{displaystylelim_ntoinftyfracnnn1103n-n}
 
 令 \(c_n=\frac{n^n(n+1)^{10}}{3^n n!}>0\)，则
 
@@ -239,72 +147,50 @@ n\left(\arctan n-\frac\pi2\right)
 \end{aligned}
 \]
 
-由第 12 题的几何数列估计可知 \(c_n\to0\)，故原极限为 \(\boxed{0}\)。
+同第 12 题，\(c_n\to\boxed{0}\)。
 
 \par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
-\section*{15. 若 \(\displaystyle\lim_{x\to-\infty}\left(\sqrt{x^2+x+1}+ax+b\right)=0\)，求 \(a,b\)。}
 
-当 \(x\to-\infty\) 时，令 \(u=\frac1x+\frac1{x^2}\)，则 \(u\to0\)。由 \((1+u)^{1/2}-1\sim\frac u2\)，得
+\section*{\texorpdfstring{15. 若 \(\displaystyle\lim_{x\to-\infty}\left(\sqrt{x^2+x+1}+ax+b\right)=0\)，求 \(a,b\)。}{15. 若 \textbackslash displaystyle\textbackslash lim\_\{x\textbackslash to-\textbackslash infty\}\textbackslash left(\textbackslash sqrt\{x\^{}2+x+1\}+ax+b\textbackslash right)=0，求 a,b。}}\label{ux82e5-displaystylelim_xto-inftyleftsqrtx2x1axbright0ux6c42-ab}
+
+当 \(x\to-\infty\) 时，有理化得
+
 \[
-\sqrt{x^2+x+1}=-x\sqrt{1+u},\qquad
-\sqrt{x^2+x+1}+x=-x\bigl(\sqrt{1+u}-1\bigr)\longrightarrow-\frac12.
-\]
-因此原式可写为 \((a-1)x+b+\left(\sqrt{x^2+x+1}+x\right)\)。由极限为零，得 \(a-1=0\)，\(b-\frac12=0\)，所以
-\[
-\boxed{a=1,\qquad b=\frac12}.
+\sqrt{x^2+x+1}+x=\frac{x+1}{\sqrt{x^2+x+1}-x}\longrightarrow-\frac12.
 \]
 
-\par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
-\section*{16. 若 \(\displaystyle\lim_{x\to\infty}\left(\frac{x^2+1}{x+1}-ax+b\right)=3\)，求 \(a,b\)。}
-
-由多项式除法，得
-\[
-\frac{x^2+1}{x+1}-ax+b=(1-a)x+b-1+\frac2{x+1}.
-\]
-由极限为 \(3\)，得 \(1-a=0\)，\(b-1=3\)，所以
-\[
-\boxed{a=1,\qquad b=4}.
-\]
+原式等于 \((a-1)x+b+\sqrt{x^2+x+1}+x\)，极限为零须 \(\boxed{a=1,\ b=1/2}\)。
 
 \par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
-\section*{17. \(\displaystyle I=\int\frac{dx}{\sqrt{x(4-x)}}\)}
 
-令 \(x=2-a\)，则
+\section*{\texorpdfstring{16. 若 \(\displaystyle\lim_{x\to\infty}\left(\frac{x^2+1}{x+1}-ax+b\right)=3\)，求 \(a,b\)。}{16. 若 \textbackslash displaystyle\textbackslash lim\_\{x\textbackslash to\textbackslash infty\}\textbackslash left(\textbackslash frac\{x\^{}2+1\}\{x+1\}-ax+b\textbackslash right)=3，求 a,b。}}\label{ux82e5-displaystylelim_xtoinftyleftfracx21x1-axbright3ux6c42-ab}
+
+原式为 \((1-a)x+b-1+2/(x+1)\)，极限为 \(3\) 须 \(\boxed{a=1,\ b=4}\)。
+
+\par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
+
+\section*{\texorpdfstring{17. \(\displaystyle I=\int\frac{dx}{\sqrt{x(4-x)}}\)}{17. \textbackslash displaystyle I=\textbackslash int\textbackslash frac\{dx\}\{\textbackslash sqrt\{x(4-x)\}\}}}\label{displaystyle-iintfracdxsqrtx4-x}
+
+令 \(u=(x-2)/2\)，则 \(I=\int du/\sqrt{1-u^2}=\boxed{\arcsin((x-2)/2)+C}\)。
+
+\par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
+
+\section*{\texorpdfstring{18. \(\displaystyle I=\int\frac{dx}{\cos x\sqrt{\sin x}}\)}{18. \textbackslash displaystyle I=\textbackslash int\textbackslash frac\{dx\}\{\textbackslash cos x\textbackslash sqrt\{\textbackslash sin x\}\}}}\label{displaystyle-iintfracdxcos-xsqrtsin-x}
+
+令 \(t=\sqrt{\sin x}\)，则
+
 \[
-I=-\int\frac{da}{\sqrt{4-a^2}}.
-\]
-令 \(a=2\sin t\)，则 \(da=2\cos t\,dt\)，从而
-\[
-\begin{aligned}
-I&=-\int\frac{2\cos t\,dt}{2\cos t}=-t+C\\
-&=-\arcsin\frac a2+C
-=-\arcsin\frac{2-x}{2}+C\\
-&=\boxed{\arcsin\frac{x-2}{2}+C}.
-\end{aligned}
+I=\int\frac{2\,dt}{1-t^4}
+=\int\left(\frac1{1+t^2}+\frac1{1-t^2}\right)dt
+=\arctan t+\frac12\ln\left|\frac{1+t}{1-t}\right|+C.
 \]
 
 \par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
-\section*{18. \(\displaystyle I=\int\frac{dx}{\cos x\sqrt{\sin x}}\)}
 
-令 \(t=\sqrt{\sin x}\)，则 \(t^2=\sin x\)，\(2t\,dt=\cos x\,dx\)，且 \(1-t^4=\cos^2x\)，故
-\[
-\begin{aligned}
-I&=\int\frac{2t\,dt}{\cos^2x\cdot t}
-=\int\frac{2\,dt}{1-t^4}\\
-&=\int\frac{dt}{1+t^2}
-+\frac12\int\frac{dt}{1+t}
-+\frac12\int\frac{dt}{1-t}\\
-&=\arctan t+\frac12\ln|1+t|-\frac12\ln|1-t|+C\\
-&=\arctan t+\frac12\ln\left|\frac{1+t}{1-t}\right|+C\\
-&=\boxed{\arctan\sqrt{\sin x}
-+\frac12\ln\left|\frac{1+\sqrt{\sin x}}{1-\sqrt{\sin x}}\right|+C}.
-\end{aligned}
-\]
-
-\par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
-\section*{19. \(\displaystyle I=\int\frac{dx}{(x+1)(x^2-2x+2)}\)}
+\section*{\texorpdfstring{19. \(\displaystyle I=\int\frac{dx}{(x+1)(x^2-2x+2)}\)}{19. \textbackslash displaystyle I=\textbackslash int\textbackslash frac\{dx\}\{(x+1)(x\^{}2-2x+2)\}}}\label{displaystyle-iintfracdxx1x2-2x2}
 
 由部分分式分解，
+
 \[
 \begin{aligned}
 I&=\frac15\int\frac{dx}{x+1}
@@ -318,61 +204,47 @@ I&=\frac15\int\frac{dx}{x+1}
 \]
 
 \par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
-\section*{20. \(\displaystyle I=\int\frac{dx}{1+\sin x+\cos x}\)}
 
-令 \(u=\tan\frac x2\)，则
-\[
-dx=\frac{2\,du}{1+u^2},\qquad
-\sin x=\frac{2u}{1+u^2},\qquad
-\cos x=\frac{1-u^2}{1+u^2}.
-\]
-因此，
-\[
-\begin{aligned}
-I&=\int\frac{\dfrac{2\,du}{1+u^2}}
-{1+\dfrac{2u}{1+u^2}+\dfrac{1-u^2}{1+u^2}}
-=\int\frac{du}{u+1}\\
-&=\boxed{\ln|u+1|+C
-=\ln\left|\tan\frac x2+1\right|+C}.
-\end{aligned}
-\]
+\section*{\texorpdfstring{20. \(\displaystyle I=\int\frac{dx}{1+\sin x+\cos x}\)}{20. \textbackslash displaystyle I=\textbackslash int\textbackslash frac\{dx\}\{1+\textbackslash sin x+\textbackslash cos x\}}}\label{displaystyle-iintfracdx1sin-xcos-x}
 
+令 \(u=\tan(x/2)\)，则 \(dx=2\,du/(1+u^2)\)，\(1+\sin x+\cos x=2(1+u)/(1+u^2)\)，故 \(I=\boxed{\ln|1+\tan(x/2)|+C}\)。
 
 \par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
-\section*{21. 定积分与半圆面积}
 
-连续函数 \(f(x)\) 在区间 \([-3,-2]\)、\([2,3]\) 上的图形分别是直径为 \(1\) 的上、下半圆周，在区间 \([-2,0]\)、\([0,2]\) 上的图形分别是直径为 \(2\) 的下、上半圆周。设 \(F(x)=\int_0^x f(t)\,dt\)，则下列结论正确的是
+\section*{\texorpdfstring{21. 连续函数 \(f(x)\) 在区间 \([-3,-2]\)、\([2,3]\) 上的图形分别是直径为 \(1\) 的上、下半圆周，在区间 \([-2,0]\)、\([0,2]\) 上的图形分别是直径为 \(2\) 的下、上半圆周。设 \(F(x)=\int_0^x f(t)\,dt\)，则下列结论正确的是}{21. 连续函数 f(x) 在区间 {[}-3,-2{]}、{[}2,3{]} 上的图形分别是直径为 1 的上、下半圆周，在区间 {[}-2,0{]}、{[}0,2{]} 上的图形分别是直径为 2 的下、上半圆周。设 F(x)=\textbackslash int\_0\^{}x f(t)\textbackslash,dt，则下列结论正确的是}}\label{ux8fdeux7eedux51fdux6570-fx-ux5728ux533aux95f4--3-223-ux4e0aux7684ux56feux5f62ux5206ux522bux662fux76f4ux5f84ux4e3a-1-ux7684ux4e0aux4e0bux534aux5706ux5468ux5728ux533aux95f4--2002-ux4e0aux7684ux56feux5f62ux5206ux522bux662fux76f4ux5f84ux4e3a-2-ux7684ux4e0bux4e0aux534aux5706ux5468ux8bbe-fxint_0x-ftdtux5219ux4e0bux5217ux7ed3ux8bbaux6b63ux786eux7684ux662f}
 
-A. \(F(3)=-\frac34F(-2)\)。\quad B. \(F(3)=\frac54F(2)\)。
+A. \(F(3)=-\frac34F(-2)\)。　B. \(F(3)=\frac54F(2)\)。
 
-C. \(F(-3)=\frac34F(2)\)。\quad D. \(F(-3)=-\frac54F(-2)\)。
+C. \(F(-3)=\frac34F(2)\)。　D. \(F(-3)=-\frac54F(-2)\)。
 
-由半圆面积及积分方向，得
+由有向面积，
+
 \[
 F(2)=\frac{\pi}{2},\qquad F(-2)=\frac{\pi}{2},\qquad
 F(-3)=F(-2)-\frac{\pi}{8}=\frac{3\pi}{8}.
 \]
+
 因此 \(F(-3)=\frac34F(2)\)，选 \(\boxed{\mathrm C}\)。
 
 \par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
-\section*{22. \(\displaystyle\lim_{x\to+\infty}\int_x^{x+2}t\sin\left(\frac3t\right)f(t)\,dt\)}
 
-设 \(f(x)\) 连续，且 \(\displaystyle\lim_{x\to+\infty}f(x)=1\)。由积分中值定理，存在 \(\xi\in(x,x+2)\)，使
-\[
-\int_x^{x+2}t\sin\left(\frac3t\right)f(t)\,dt
-=2\xi\sin\left(\frac3\xi\right)f(\xi).
-\]
-当 \(x\to+\infty\) 时，\(\xi\to+\infty\)，故 \(\xi\sin(3/\xi)\to3\)，\(f(\xi)\to1\)。因此原极限为 \(\boxed{6}\)。
+\section*{\texorpdfstring{22. 设 \(f(x)\) 连续，且 \(\displaystyle\lim_{x\to+\infty}f(x)=1\)，求极限 \(\displaystyle\lim_{x\to+\infty}\int_x^{x+2}t\sin\left(\frac3t\right)f(t)\,dt\)。}{22. 设 f(x) 连续，且 \textbackslash displaystyle\textbackslash lim\_\{x\textbackslash to+\textbackslash infty\}f(x)=1，求极限 \textbackslash displaystyle\textbackslash lim\_\{x\textbackslash to+\textbackslash infty\}\textbackslash int\_x\^{}\{x+2\}t\textbackslash sin\textbackslash left(\textbackslash frac3t\textbackslash right)f(t)\textbackslash,dt。}}\label{ux8bbe-fx-ux8fdeux7eedux4e14-displaystylelim_xtoinftyfx1ux6c42ux6781ux9650-displaystylelim_xtoinftyint_xx2tsinleftfrac3trightftdt}
+
+由积分中值定理，原积分为 \(2\xi\sin(3/\xi)f(\xi)\)，其中 \(\xi\in(x,x+2)\)。当 \(x\to+\infty\) 时，\(\xi\sin(3/\xi)\to3\)，\(f(\xi)\to1\)，故极限为 \(\boxed{6}\)。
 
 \par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
-\section*{23. \(\displaystyle\lim_{n\to\infty}\left[\prod_{k=1}^n\left(1+\frac{k^2}{n^2}\right)\right]^{1/n}\)}
 
-记括号内乘积的 \(1/n\) 次方为 \(a_n\)，取对数并利用定积分的定义，得
+\section*{\texorpdfstring{23. 求极限 \(\displaystyle\lim_{n\to\infty}\left[\left(1+\frac{1^2}{n^2}\right)\left(1+\frac{2^2}{n^2}\right)\cdots\left(1+\frac{n^2}{n^2}\right)\right]^{1/n}\)。}{23. 求极限 \textbackslash displaystyle\textbackslash lim\_\{n\textbackslash to\textbackslash infty\}\textbackslash left{[}\textbackslash left(1+\textbackslash frac\{1\^{}2\}\{n\^{}2\}\textbackslash right)\textbackslash left(1+\textbackslash frac\{2\^{}2\}\{n\^{}2\}\textbackslash right)\textbackslash cdots\textbackslash left(1+\textbackslash frac\{n\^{}2\}\{n\^{}2\}\textbackslash right)\textbackslash right{]}\^{}\{1/n\}。}}\label{ux6c42ux6781ux9650-displaystylelim_ntoinftyleftleft1frac12n2rightleft1frac22n2rightcdotsleft1fracn2n2rightright1n}
+
+记原数列为 \(a_n\)。取对数，得黎曼和：
+
 \[
 \ln a_n=\frac1n\sum_{k=1}^n\ln\left(1+\frac{k^2}{n^2}\right)
 \longrightarrow\int_0^1\ln(1+x^2)\,dx.
 \]
+
 分部积分可得
+
 \[
 \begin{aligned}
 \int_0^1\ln(1+x^2)\,dx
@@ -382,18 +254,22 @@ F(-3)=F(-2)-\frac{\pi}{8}=\frac{3\pi}{8}.
 =\ln2-2+\frac{\pi}{2}.
 \end{aligned}
 \]
+
 因此原极限为 \(\boxed{2e^{\frac{\pi}{2}-2}}\)。
 
-
 \par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
-\section*{24. \(\displaystyle I=\int_0^2\frac{x}{e^x+e^{2-x}}\,dx\)}
+
+\section*{\texorpdfstring{24. 计算积分 \(\displaystyle I=\int_0^2\frac{x}{e^x+e^{2-x}}\,dx\)。}{24. 计算积分 \textbackslash displaystyle I=\textbackslash int\_0\^{}2\textbackslash frac\{x\}\{e\^{}x+e\^{}\{2-x\}\}\textbackslash,dx。}}\label{ux8ba1ux7b97ux79efux5206-displaystyle-iint_02fracxexe2-xdx}
 
 令 \(x=2-u\)，得
+
 \[
 I=\int_0^2\frac{2-x}{e^x+e^{2-x}}\,dx
 =2\int_0^2\frac{dx}{e^x+e^{2-x}}-I.
 \]
-因此，令 \(t=e^{x-1}\)，有
+
+令 \(t=e^{x-1}\)，得
+
 \[
 \begin{aligned}
 I&=\frac1e\int_0^2\frac{dx}{e^{x-1}+e^{1-x}}
@@ -404,83 +280,98 @@ I&=\frac1e\int_0^2\frac{dx}{e^{x-1}+e^{1-x}}
 \]
 
 \par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
-\section*{25. 变上限积分}
 
-已知 \(f(x)\) 连续，\(\displaystyle\int_0^x t f(x-t)\,dt=1-\cos x\)，求 \(\displaystyle\int_0^{\pi/2}f(x)\,dx\)。
+\section*{\texorpdfstring{25. 已知 \(f(x)\) 连续，\(\displaystyle\int_0^x t f(x-t)\,dt=1-\cos x\)，求 \(\displaystyle\int_0^{\pi/2}f(x)\,dx\)。}{25. 已知 f(x) 连续，\textbackslash displaystyle\textbackslash int\_0\^{}x t f(x-t)\textbackslash,dt=1-\textbackslash cos x，求 \textbackslash displaystyle\textbackslash int\_0\^{}\{\textbackslash pi/2\}f(x)\textbackslash,dx。}}\label{ux5df2ux77e5-fx-ux8fdeux7eeddisplaystyleint_0x-t-fx-tdt1-cos-xux6c42-displaystyleint_0pi2fxdx}
 
-令 \(u=x-t\)，则
-\[
-\int_0^x t f(x-t)\,dt
-=x\int_0^x f(u)\,du-\int_0^x u f(u)\,du
-=1-\cos x.
-\]
-两边对 \(x\) 求导，得
-\[
-\int_0^x f(u)\,du=\sin x.
-\]
-令 \(x=\frac\pi2\)，得 \(\displaystyle\int_0^{\pi/2}f(x)\,dx=\boxed{1}\)。
+令 \(u=x-t\)，原式为 \(\int_0^x(x-u)f(u)\,du=1-\cos x\)。对 \(x\) 求导得 \(\int_0^x f(u)\,du=\sin x\)，取 \(x=\pi/2\) 即得 \(\boxed{1}\)。
 
 \par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
-\section*{26. 周期性与定积分}
 
-设连续函数 \(f(x)\) 在 \((-\infty,+\infty)\) 内满足 \(f(x)=f(x-\pi)+\sin x\)，且 \(\displaystyle\int_0^\pi f(x)\,dx=\frac{\pi^2}{2}\)，求 \(\displaystyle\int_\pi^{3\pi}f(x)\,dx\)。
+\section*{\texorpdfstring{26. 设连续函数 \(f(x)\) 在 \((-\infty,+\infty)\) 内满足 \(f(x)=f(x-\pi)+\sin x\)，且 \(\displaystyle\int_0^\pi f(x)\,dx=\frac{\pi^2}{2}\)，求 \(\displaystyle\int_\pi^{3\pi}f(x)\,dx\)。}{26. 设连续函数 f(x) 在 (-\textbackslash infty,+\textbackslash infty) 内满足 f(x)=f(x-\textbackslash pi)+\textbackslash sin x，且 \textbackslash displaystyle\textbackslash int\_0\^{}\textbackslash pi f(x)\textbackslash,dx=\textbackslash frac\{\textbackslash pi\^{}2\}\{2\}，求 \textbackslash displaystyle\textbackslash int\_\textbackslash pi\^{}\{3\textbackslash pi\}f(x)\textbackslash,dx。}}\label{ux8bbeux8fdeux7eedux51fdux6570-fx-ux5728--inftyinfty-ux5185ux6ee1ux8db3-fxfx-pisin-xux4e14-displaystyleint_0pi-fxdxfracpi22ux6c42-displaystyleint_pi3pifxdx}
 
-由题设可得
+由 \(f(x+\pi)=f(x)-\sin x\)，得 \(f(x+2\pi)=f(x)\)。因此
+
 \[
-f(x+\pi)=f(x)-\sin x,\qquad f(x+2\pi)=f(x).
+\int_\pi^{3\pi}f(x)\,dx=2\int_0^\pi f(x)\,dx-\int_0^\pi\sin x\,dx=\boxed{\pi^2-2}.
 \]
-因此，
-\[
-\begin{aligned}
-\int_\pi^{3\pi}f(x)\,dx
-&=\int_0^\pi\bigl[f(x)-\sin x\bigr]\,dx
-+\int_0^\pi f(x)\,dx\\
-&=2\cdot\frac{\pi^2}{2}+[\cos x]_0^\pi
-=\boxed{\pi^2-2}.
-\end{aligned}
-\]
-
 
 \par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
-\section*{27. 求满足积分方程的连续函数}
 
-求连续函数 \(f(x)\)，使它满足
-\[
-x\int_0^1 f(tx)\,dt=f(x)+x.
-\]
+\section*{\texorpdfstring{27. 求连续函数 \(f(x)\)，使它满足 \(x\displaystyle\int_0^1 f(tx)\,dt=f(x)+x\)。}{27. 求连续函数 f(x)，使它满足 x\textbackslash displaystyle\textbackslash int\_0\^{}1 f(tx)\textbackslash,dt=f(x)+x。}}\label{ux6c42ux8fdeux7eedux51fdux6570-fxux4f7fux5b83ux6ee1ux8db3-xdisplaystyleint_01-ftxdtfxx}
 
-令 \(u=tx\)，则对任意实数 \(x\)，原方程可写为
-\[
-\int_0^x f(u)\,du=f(x)+x.
-\]
-令 \(x=0\)，得 \(f(0)=0\)。由上式可知 \(f\) 可导，两边求导得
-\[
-f'(x)=f(x)-1.
-\]
-解此微分方程，并代入 \(f(0)=0\)，得
-\[
-\boxed{f(x)=1-e^x}.
-\]
-代回原方程可验证该函数满足题意。
+换元得 \(\int_0^x f(u)\,du=f(x)+x\)。取 \(x=0\)，再求导，得 \(f(0)=0\)、\(f'=f-1\)，解得 \(\boxed{f(x)=1-e^x}\)；代入满足原式。
 
 \par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
-\section*{28. 根据弦与曲线围成的面积求曲线}
 
-设连续曲线 \(y=f(x)\) 为连接 \(A(1,0)\) 与 \(B(0,1)\) 的弧段，且位于弦 \(AB\) 的上方。\(P(x,y)\) 为其上任意一点，弦 \(BP\) 与该曲线围成的面积为 \(x^3\)，求曲线方程。
+\section*{\texorpdfstring{28. 设连续曲线 \(y=f(x)\) 为连接 \(A(1,0)\) 与 \(B(0,1)\) 的弧段，且位于弦 \(AB\) 的上方。\(P(x,y)\) 为其上任意一点，弦 \(BP\) 与该曲线围成的面积为 \(x^3\)，求曲线方程。}{28. 设连续曲线 y=f(x) 为连接 A(1,0) 与 B(0,1) 的弧段，且位于弦 AB 的上方。P(x,y) 为其上任意一点，弦 BP 与该曲线围成的面积为 x\^{}3，求曲线方程。}}\label{ux8bbeux8fdeux7eedux66f2ux7ebf-yfx-ux4e3aux8fdeux63a5-a10-ux4e0e-b01-ux7684ux5f27ux6bb5ux4e14ux4f4dux4e8eux5f26-ab-ux7684ux4e0aux65b9pxy-ux4e3aux5176ux4e0aux4efbux610fux4e00ux70b9ux5f26-bp-ux4e0eux8be5ux66f2ux7ebfux56f4ux6210ux7684ux9762ux79efux4e3a-x3ux6c42ux66f2ux7ebfux65b9ux7a0b}
 
 记曲线与弦 \(BP\) 的有向面积为 \(S(x)\)。它在 \((0,1]\) 上连续，且由题意满足 \(|S(x)|=x^3>0\)。由于曲线位于弦 \(AB\) 上方，\(S(1)>0\)，故对 \(0<x\le1\) 有 \(S(x)=x^3\)。由 \(f(0)=1\)、\(f(1)=0\)，得
+
 \[
 \int_0^x f(t)\,dt-\frac{x}{2}\bigl[1+f(x)\bigr]=x^3,
 \qquad 0\le x\le1.
 \]
+
 由此式在 \(x>0\) 时可知 \(f\) 可导。两边求导并整理，得
+
 \[
 f'(x)-\frac{1}{x}f(x)=-6x-\frac1x.
 \]
+
 解得 \(f(x)=-6x^2+Cx+1\)。由 \(f(1)=0\)，得 \(C=5\)，故
+
 \[
 \boxed{y=-6x^2+5x+1\qquad(0\le x\le1)}.
 \]
+
 验证可得该曲线与弦 \(AB\) 的纵坐标之差为 \(6x(1-x)\)，且弦 \(BP\) 与曲线围成的面积为 \(x^3\)，符合题意。
+
+\par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
+
+\section*{\texorpdfstring{29. 设 \(\displaystyle f(x)=\int_1^x\frac{\ln(1+t)}t\,dt\)，计算 \(\displaystyle I=\int_0^1\frac{f(x)}{\sqrt x}\,dx\)。}{29. 设 \textbackslash displaystyle f(x)=\textbackslash int\_1\^{}x\textbackslash frac\{\textbackslash ln(1+t)\}t\textbackslash,dt，计算 \textbackslash displaystyle I=\textbackslash int\_0\^{}1\textbackslash frac\{f(x)\}\{\textbackslash sqrt x\}\textbackslash,dx。}}\label{ux8bbe-displaystyle-fxint_1xfracln1ttdtux8ba1ux7b97-displaystyle-iint_01fracfxsqrt-xdx}
+
+在 \(0\le x\le t\le1\) 上交换积分次序（\(\ln(1+t)/t\) 有界，\(x^{-1/2}\) 可积），再分部积分：
+
+\[
+I=-2\int_0^1\frac{\ln(1+t)}{\sqrt t}\,dt
+=-4\ln2+4\int_0^1\frac{\sqrt t}{1+t}\,dt.
+\]
+
+令 \(t=u^2\)，得 \(I=-4\ln2+8[u-\arctan u]_0^1=\boxed{8-2\pi-4\ln2}\)。
+
+\par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
+
+\section*{\texorpdfstring{30. 计算 \(\displaystyle I=\int_{1/2}^{3/2}\frac{dx}{\sqrt{|x-x^2|}}\)。}{30. 计算 \textbackslash displaystyle I=\textbackslash int\_\{1/2\}\^{}\{3/2\}\textbackslash frac\{dx\}\{\textbackslash sqrt\{\textbar x-x\^{}2\textbar\}\}。}}\label{ux8ba1ux7b97-displaystyle-iint_1232fracdxsqrtx-x2}
+
+在 \(x=1\) 处分段，两侧均令 \(u=2x-1\)：
+
+\[
+I=\int_0^1\frac{du}{\sqrt{1-u^2}}+\int_1^2\frac{du}{\sqrt{u^2-1}}
+=\frac{\pi}{2}+\ln(2+\sqrt3).
+\]
+
+\par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
+
+\section*{\texorpdfstring{31. 求 \(\displaystyle\lim_{x\to0}\frac{\int_0^x\!\left[\int_0^{u^2}\arctan(1+t)\,dt\right]du}{x(1-\cos x)}\)。}{31. 求 \textbackslash displaystyle\textbackslash lim\_\{x\textbackslash to0\}\textbackslash frac\{\textbackslash int\_0\^{}x\textbackslash!\textbackslash left{[}\textbackslash int\_0\^{}\{u\^{}2\}\textbackslash arctan(1+t)\textbackslash,dt\textbackslash right{]}du\}\{x(1-\textbackslash cos x)\}。}}\label{ux6c42-displaystylelim_xto0fracint_0xleftint_0u2arctan1tdtrightdux1-cos-x}
+
+因 \(x(1-\cos x)\sim x^3/2\)，对换分母后的 \(0/0\) 型极限两次用洛必达法则：
+
+\[
+\lim_{x\to0}\frac{\int_0^{x^2}\arctan(1+t)\,dt}{3x^2/2}
+=\lim_{x\to0}\frac{2x\arctan(1+x^2)}{3x}
+=\frac{\pi}{6}.
+\]
+
+\par\Needspace{5\baselineskip}\vspace{0.5em}\hrule\vspace{0.2em}
+
+\section*{\texorpdfstring{32. 设 \(f\) 为非负连续函数，且 \(\displaystyle f(x)\int_0^x f(x-t)\,dt=\sin^4x\)，求 \(f\) 在 \(\displaystyle[0,\frac\pi2]\) 上的积分平均值。}{32. 设 f 为非负连续函数，且 \textbackslash displaystyle f(x)\textbackslash int\_0\^{}x f(x-t)\textbackslash,dt=\textbackslash sin\^{}4x，求 f 在 \textbackslash displaystyle{[}0,\textbackslash frac\textbackslash pi2{]} 上的积分平均值。}}\label{ux8bbe-f-ux4e3aux975eux8d1fux8fdeux7eedux51fdux6570ux4e14-displaystyle-fxint_0x-fx-tdtsin4xux6c42-f-ux5728-displaystyle0fracpi2-ux4e0aux7684ux79efux5206ux5e73ux5747ux503c}
+
+令 \(F(x)=\int_0^x f(t)\,dt\)。换元得 \(FF'=\sin^4x\)，故
+
+\[
+\frac{F(\pi/2)^2}{2}=\int_0^{\pi/2}\sin^4x\,dx=\frac{3\pi}{16}.
+\]
+
+因 \(F(\pi/2)\ge0\)，平均值为 \(\displaystyle\frac{2}{\pi}F(\pi/2)=\boxed{\sqrt{\frac{3}{2\pi}}}\)。
 
 \end{document}

@@ -2,136 +2,55 @@
 
 1. $\displaystyle\lim_{x\to0}\frac{\tan x-\sin x}{x^3}$
 
-利用 $\sin x\sim x$、$1-\cos x\sim \frac{x^2}{2}$，先变形得
-
 $$
-\frac{\tan x-\sin x}{x^3}
-=\frac{\sin x(1-\cos x)}{x^3\cos x}
-\longrightarrow\boxed{\frac12}.
+\frac{\tan x-\sin x}{x^3}=\frac{\sin x}{x}\cdot\frac{1-\cos x}{x^2}\cdot\frac1{\cos x}\longrightarrow\boxed{\frac12}.
 $$
 
 ---
 
 2. $\displaystyle\lim_{x\to0}\frac{(x+1)\sin5x}{\tan2x}$
 
-由 $\sin5x\sim5x$、$\tan2x\sim2x$，得
-
-$$
-\lim_{x\to0}\frac{(x+1)\sin5x}{\tan2x}
-=\lim_{x\to0}(x+1)\frac{5x}{2x}
-=\boxed{\frac52}.
-$$
+由 $\sin5x\sim5x$、$\tan2x\sim2x$，原式 $\to\boxed{5/2}$。
 
 ---
 
 3. $\displaystyle\lim_{x\to0}\frac{\sqrt[3]{1+5x^2}-1}{\ln(1+x)\arctan(\frac{x}{2})}$
 
-因为
-
-$$
-\sqrt[3]{1+5x^2}-1\sim\frac53x^2,\qquad
-\ln(1+x)\sim x,\qquad \arctan(\frac{x}{2})\sim\frac{x}{2},
-$$
-
-所以原极限为 $\displaystyle\frac{\frac{5}{3}}{\frac{1}{2}}=\boxed{\frac{10}{3}}$。
+分子 $\sim5x^2/3$，分母 $\sim x^2/2$，原式 $\to\boxed{10/3}$。
 
 ---
 
 4. $\displaystyle\lim_{x\to0}\left[(1+\sin^2x)^{\frac{\ln(1+x)}{1-\cos x}}-1\right]$
 
-令 $\displaystyle u=\frac{\ln(1+x)\ln(1+\sin^2x)}{1-\cos x}$。由
-
-$$
-\ln(1+x)\sim x,\qquad
-\ln(1+\sin^2x)\sim\sin^2x\sim x^2,\qquad
-1-\cos x\sim\frac{x^2}{2},
-$$
-
-得 $u\sim2x\to0$。于是原式 $=e^u-1\sim u\to\boxed{0}$。
+令 $u=\ln(1+x)\ln(1+\sin^2x)/(1-\cos x)\sim 2x\to0$，原式 $e^u-1\to\boxed{0}$。
 
 ---
 
 5. $\displaystyle\lim_{x\to1}\frac{\ln\cos(x-1)}{1-\sin(\frac{\pi x}{2})}$
 
-令 $t=x-1\to0$，则
-
-$$
-\ln\cos t=\ln\bigl[1+(\cos t-1)\bigr]
-\sim\cos t-1\sim-\frac{t^2}{2},
-$$
-
-$$
-1-\sin(\frac{\pi x}{2})=1-\cos(\frac{\pi t}{2})
-\sim\frac{\pi^2t^2}{8}.
-$$
-
-故原极限为 $\displaystyle\frac{-\frac{1}{2}}{\frac{\pi^2}{8}}=\boxed{-\frac4{\pi^2}}$。
+令 $t=x-1$。分子 $\ln\cos t\sim-t^2/2$，分母 $1-\cos(\pi t/2)\sim\pi^2 t^2/8$，故极限为 $\boxed{-4/\pi^2}$。
 
 ---
 
 6. $\displaystyle\lim_{x\to+\infty}\left(x+\sqrt{1+x^2}\right)^{\frac{1}{x}}$
 
-**方法一：** 令 $t=\frac{1}{x}\to0^+$，记原式为 $y$。由
-
-$$
-\delta=\frac{\sqrt{1+t^2}-1}{2}\sim\frac{t^2}{4},\qquad
-\ln(1+\delta)\sim\delta\sim\frac{t^2}{4},
-$$
-
-得
-
-$$
-\ln y=t\ln\frac{1+\sqrt{1+t^2}}{t}
-=t\ln\frac2t+t\ln(1+\delta)\longrightarrow0.
-$$
-
-这里用到基本极限 $t\ln t\to0$（$t\to0^+$）。因此 $y\to\boxed{1}$。
-
-**方法二：** 当 $x\ge1$ 时，$1<x+\sqrt{1+x^2}\le3x$。利用 $\ln v\le v-1$（$v>0$），有
-
-$$
-0\le\frac{\ln(x+\sqrt{1+x^2})}{x}
-\le\frac{\ln(3x)}{x}
-=\frac{2\ln\sqrt{3x}}{x}
-\le\frac{2(\sqrt{3x}-1)}{x}\longrightarrow0.
-$$
-
-因此，$\ln y\to0$，故 $y\to\boxed{1}$。
+当 $x\ge1$ 时，$0<\ln(x+\sqrt{1+x^2})/x\le\ln(3x)/x\to0$，故原式趋于 $\boxed{1}$。
 
 ---
 
 7. $\displaystyle\lim_{n\to\infty}\left(\frac1{n^2+1}+\frac2{n^2+2}+\cdots+\frac n{n^2+n}\right)$
 
-记括号内的和为 $S_n$。当 $1\le k\le n$ 时，
+记括号内的和为 $S_n$。逐项以 $n^2+n$、$n^2+1$ 代替分母，得
 
 $$
-\frac{k}{n^2+n}\le\frac{k}{n^2+k}\le\frac{k}{n^2+1}.
+\frac12=\frac{\sum_{k=1}^n k}{n^2+n}\le S_n\le\frac{\sum_{k=1}^n k}{n^2+1}\longrightarrow\frac12.
 $$
-
-求和并利用 $\displaystyle\sum_{k=1}^n k=\frac{n(n+1)}2$，得
-
-$$
-\frac12\le S_n\le\frac{n(n+1)}{2(n^2+1)}\longrightarrow\frac12.
-$$
-
-因此，原极限为 $\boxed{\frac12}$。
 
 ---
 
 8. 求三次函数 $Q(x)=ax^3+bx^2+cx+d$ 的拐点。
 
-因为 $a\ne0$，且
-
-$$
-Q'(x)=3ax^2+2bx+c,\qquad Q''(x)=6ax+2b,
-$$
-
-令 $Q''(x)=0$，得 $\displaystyle x_*=-\frac{b}{3a}$。由于
-$Q''(x)=6a(x-x_*)$ 在 $x_*$ 两侧异号，故拐点为
-
-$$
-\boxed{\left(-\frac{b}{3a},\ Q\!\left(-\frac{b}{3a}\right)\right)}.
-$$
+$Q''(x)=6ax+2b$ 在 $x_*=-b/(3a)$ 两侧异号，故拐点为 $\boxed{(x_*,Q(x_*))}$。
 
 ---
 
@@ -145,16 +64,7 @@ y=y_0+R\sin\theta,
 \qquad R>0.
 $$
 
-对 $\theta$ 求导，得
-
-$$
-\begin{aligned}
-x'&=-R\sin\theta,& y'&=R\cos\theta,\\
-x''&=-R\cos\theta,& y''&=-R\sin\theta.
-\end{aligned}
-$$
-
-因此曲率半径为
+由参数方程得 $(x')^2+(y')^2=R^2$、$x'y''-y'x''=R^2$，故
 
 $$
 \rho=\frac{\bigl[(x')^2+(y')^2\bigr]^{\frac32}}
@@ -167,29 +77,13 @@ $$
 
 10. $\displaystyle\lim_{n\to\infty}n\left(\arctan n-\frac\pi2\right)$
 
-由 $n>0$ 时 $\arctan n+\arctan\frac1n=\frac\pi2$，得
-
-$$
-n\left(\arctan n-\frac\pi2\right)
-=-\frac{\arctan(1/n)}{1/n}\longrightarrow\boxed{-1}.
-$$
+由 $\arctan n+\arctan(1/n)=\pi/2$，原式为 $-\arctan(1/n)/(1/n)\to\boxed{-1}$。
 
 ---
 
 11. $\displaystyle\lim_{n\to\infty}\left[\frac{(1+\frac1n)^n}{e}\right]^n$
 
-记原式为 $a_n>0$。利用 $\ln(1+t)=t-\frac{t^2}{2}+O(t^3)$（$t\to0$），得
-
-$$
-\begin{aligned}
-\ln a_n
-&=n\left[n\ln\left(1+\frac1n\right)-1\right]\\
-&=n\left[-\frac1{2n}+O\left(\frac1{n^2}\right)\right]
-\longrightarrow-\frac12.
-\end{aligned}
-$$
-
-因此原极限为 $\boxed{e^{-1/2}}$。
+记原式括号的 $n$ 次方为 $a_n$，则 $\ln a_n=n[n\ln(1+1/n)-1]=-1/2+O(1/n)$，故 $a_n\to\boxed{e^{-1/2}}$。
 
 ---
 
@@ -204,8 +98,7 @@ $$
 \longrightarrow\frac12<1.
 $$
 
-取 $\frac12<q<1$，则存在 $N$，使 $n\ge N$ 时 $a_{n+1}\le q a_n$，从而
-$0<a_n\le a_Nq^{n-N}\to0$。故原极限为 $\boxed{0}$。
+因此对充分大的 $n$，$a_{n+1}\le qa_n$（$1/2<q<1$），故 $a_n\to\boxed{0}$。
 
 ---
 
@@ -222,7 +115,7 @@ $$
 \end{aligned}
 $$
 
-由第 12 题的几何数列估计可知 $b_n\to0$，故原极限为 $\boxed{0}$。
+同第 12 题，$b_n\to\boxed{0}$。
 
 ---
 
@@ -239,79 +132,42 @@ $$
 \end{aligned}
 $$
 
-由第 12 题的几何数列估计可知 $c_n\to0$，故原极限为 $\boxed{0}$。
+同第 12 题，$c_n\to\boxed{0}$。
 
 ---
 
 15. 若 $\displaystyle\lim_{x\to-\infty}\left(\sqrt{x^2+x+1}+ax+b\right)=0$，求 $a,b$。
 
-当 $x\to-\infty$ 时，令 $u=\frac1x+\frac1{x^2}$，则 $u\to0$。由 $(1+u)^{1/2}-1\sim\frac u2$，得
+当 $x\to-\infty$ 时，有理化得
 
 $$
-\sqrt{x^2+x+1}=-x\sqrt{1+u},\qquad
-\sqrt{x^2+x+1}+x=-x\bigl(\sqrt{1+u}-1\bigr)\longrightarrow-\frac12.
+\sqrt{x^2+x+1}+x=\frac{x+1}{\sqrt{x^2+x+1}-x}\longrightarrow-\frac12.
 $$
 
-因此原式可写为 $(a-1)x+b+\left(\sqrt{x^2+x+1}+x\right)$。由极限为零，得 $a-1=0$，$b-\frac12=0$，所以
-
-$$
-\boxed{a=1,\qquad b=\frac12}.
-$$
+原式等于 $(a-1)x+b+\sqrt{x^2+x+1}+x$，极限为零须 $\boxed{a=1,\ b=1/2}$。
 
 ---
 
 16. 若 $\displaystyle\lim_{x\to\infty}\left(\frac{x^2+1}{x+1}-ax+b\right)=3$，求 $a,b$。
 
-由多项式除法，得
-
-$$
-\frac{x^2+1}{x+1}-ax+b=(1-a)x+b-1+\frac2{x+1}.
-$$
-
-由极限为 $3$，得 $1-a=0$，$b-1=3$，所以
-
-$$
-\boxed{a=1,\qquad b=4}.
-$$
+原式为 $(1-a)x+b-1+2/(x+1)$，极限为 $3$ 须 $\boxed{a=1,\ b=4}$。
 
 ---
 
 17. $\displaystyle I=\int\frac{dx}{\sqrt{x(4-x)}}$
 
-令 $x=2-a$，则
-
-$$
-I=-\int\frac{da}{\sqrt{4-a^2}}.
-$$
-
-令 $a=2\sin t$，则 $da=2\cos t\,dt$，从而
-
-$$
-\begin{aligned}
-I&=-\int\frac{2\cos t\,dt}{2\cos t}=-t+C\\
-&=-\arcsin\frac a2+C
-=-\arcsin\frac{2-x}{2}+C
-=\boxed{\arcsin\frac{x-2}{2}+C}.
-\end{aligned}
-$$
+令 $u=(x-2)/2$，则 $I=\int du/\sqrt{1-u^2}=\boxed{\arcsin((x-2)/2)+C}$。
 
 ---
 
 18. $\displaystyle I=\int\frac{dx}{\cos x\sqrt{\sin x}}$
 
-令 $t=\sqrt{\sin x}$，则 $t^2=\sin x$，$2t\,dt=\cos x\,dx$，且 $1-t^4=\cos^2x$，故
+令 $t=\sqrt{\sin x}$，则
 
 $$
-\begin{aligned}
-I&=\int\frac{2t\,dt}{\cos^2x\cdot t}
-=\int\frac{2\,dt}{1-t^4}\\
-&=\int\frac{dt}{1+t^2}
-+\frac12\int\frac{dt}{1+t}
-+\frac12\int\frac{dt}{1-t}\\
-&=\arctan t+\frac12\ln|1+t|-\frac12\ln|1-t|+C\\
-&=\arctan t+\frac12\ln\left|\frac{1+t}{1-t}\right|+C\\
-&=\boxed{\arctan\sqrt{\sin x}+\frac12\ln\left|\frac{1+\sqrt{\sin x}}{1-\sqrt{\sin x}}\right|+C}.
-\end{aligned}
+I=\int\frac{2\,dt}{1-t^4}
+=\int\left(\frac1{1+t^2}+\frac1{1-t^2}\right)dt
+=\arctan t+\frac12\ln\left|\frac{1+t}{1-t}\right|+C.
 $$
 
 ---
@@ -336,25 +192,7 @@ $$
 
 20. $\displaystyle I=\int\frac{dx}{1+\sin x+\cos x}$
 
-令 $u=\tan\frac x2$，则
-
-$$
-dx=\frac{2\,du}{1+u^2},\qquad
-\sin x=\frac{2u}{1+u^2},\qquad
-\cos x=\frac{1-u^2}{1+u^2}.
-$$
-
-因此，
-
-$$
-\begin{aligned}
-I&=\int\frac{\dfrac{2\,du}{1+u^2}}
-{1+\dfrac{2u}{1+u^2}+\dfrac{1-u^2}{1+u^2}}
-=\int\frac{du}{u+1}\\
-&=\boxed{\ln|u+1|+C
-=\ln\left|\tan\frac x2+1\right|+C}.
-\end{aligned}
-$$
+令 $u=\tan(x/2)$，则 $dx=2\,du/(1+u^2)$，$1+\sin x+\cos x=2(1+u)/(1+u^2)$，故 $I=\boxed{\ln|1+\tan(x/2)|+C}$。
 
 ---
 
@@ -364,7 +202,7 @@ A. $F(3)=-\frac34F(-2)$。　B. $F(3)=\frac54F(2)$。
 
 C. $F(-3)=\frac34F(2)$。　D. $F(-3)=-\frac54F(-2)$。
 
-由半圆面积及积分方向，得
+由有向面积，
 
 $$
 F(2)=\frac{\pi}{2},\qquad F(-2)=\frac{\pi}{2},\qquad
@@ -377,20 +215,13 @@ $$
 
 22. 设 $f(x)$ 连续，且 $\displaystyle\lim_{x\to+\infty}f(x)=1$，求极限 $\displaystyle\lim_{x\to+\infty}\int_x^{x+2}t\sin\left(\frac3t\right)f(t)\,dt$。
 
-由积分中值定理，存在 $\xi\in(x,x+2)$，使
-
-$$
-\int_x^{x+2}t\sin\left(\frac3t\right)f(t)\,dt
-=2\xi\sin\left(\frac3\xi\right)f(\xi).
-$$
-
-当 $x\to+\infty$ 时，$\xi\to+\infty$，故 $\xi\sin(3/\xi)\to3$，$f(\xi)\to1$。因此原极限为 $\boxed{6}$。
+由积分中值定理，原积分为 $2\xi\sin(3/\xi)f(\xi)$，其中 $\xi\in(x,x+2)$。当 $x\to+\infty$ 时，$\xi\sin(3/\xi)\to3$，$f(\xi)\to1$，故极限为 $\boxed{6}$。
 
 ---
 
 23. 求极限 $\displaystyle\lim_{n\to\infty}\left[\left(1+\frac{1^2}{n^2}\right)\left(1+\frac{2^2}{n^2}\right)\cdots\left(1+\frac{n^2}{n^2}\right)\right]^{1/n}$。
 
-记括号内乘积的 $1/n$ 次方为 $a_n$，取对数并利用定积分的定义，得
+记原数列为 $a_n$。取对数，得黎曼和：
 
 $$
 \ln a_n=\frac1n\sum_{k=1}^n\ln\left(1+\frac{k^2}{n^2}\right)
@@ -422,7 +253,7 @@ I=\int_0^2\frac{2-x}{e^x+e^{2-x}}\,dx
 =2\int_0^2\frac{dx}{e^x+e^{2-x}}-I.
 $$
 
-因此，令 $t=e^{x-1}$，有
+令 $t=e^{x-1}$，得
 
 $$
 \begin{aligned}
@@ -437,61 +268,23 @@ $$
 
 25. 已知 $f(x)$ 连续，$\displaystyle\int_0^x t f(x-t)\,dt=1-\cos x$，求 $\displaystyle\int_0^{\pi/2}f(x)\,dx$。
 
-令 $u=x-t$，则
-
-$$
-\int_0^x t f(x-t)\,dt
-=x\int_0^x f(u)\,du-\int_0^x u f(u)\,du
-=1-\cos x.
-$$
-
-两边对 $x$ 求导，得
-
-$$
-\int_0^x f(u)\,du=\sin x.
-$$
-
-令 $x=\frac\pi2$，得 $\displaystyle\int_0^{\pi/2}f(x)\,dx=\boxed{1}$。
+令 $u=x-t$，原式为 $\int_0^x(x-u)f(u)\,du=1-\cos x$。对 $x$ 求导得 $\int_0^x f(u)\,du=\sin x$，取 $x=\pi/2$ 即得 $\boxed{1}$。
 
 ---
 
 26. 设连续函数 $f(x)$ 在 $(-\infty,+\infty)$ 内满足 $f(x)=f(x-\pi)+\sin x$，且 $\displaystyle\int_0^\pi f(x)\,dx=\frac{\pi^2}{2}$，求 $\displaystyle\int_\pi^{3\pi}f(x)\,dx$。
 
-由题设可得
+由 $f(x+\pi)=f(x)-\sin x$，得 $f(x+2\pi)=f(x)$。因此
 
 $$
-f(x+\pi)=f(x)-\sin x,\qquad f(x+2\pi)=f(x).
-$$
-
-因此，
-
-$$
-\begin{aligned}
-\int_\pi^{3\pi}f(x)\,dx
-&=\int_0^\pi\bigl[f(x)-\sin x\bigr]\,dx
-+\int_0^\pi f(x)\,dx\\
-&=2\cdot\frac{\pi^2}{2}+[\cos x]_0^\pi
-=\boxed{\pi^2-2}.
-\end{aligned}
+\int_\pi^{3\pi}f(x)\,dx=2\int_0^\pi f(x)\,dx-\int_0^\pi\sin x\,dx=\boxed{\pi^2-2}.
 $$
 
 ---
 
 27. 求连续函数 $f(x)$，使它满足 $x\displaystyle\int_0^1 f(tx)\,dt=f(x)+x$。
 
-令 $u=tx$，则对任意实数 $x$，原方程可写为
-
-$$
-\int_0^x f(u)\,du=f(x)+x.
-$$
-
-令 $x=0$，得 $f(0)=0$。由上式可知 $f$ 可导，两边求导得
-
-$$
-f'(x)=f(x)-1.
-$$
-
-解此微分方程，并代入 $f(0)=0$，得 $\boxed{f(x)=1-e^x}$。代回原方程可验证该函数满足题意。
+换元得 $\int_0^x f(u)\,du=f(x)+x$。取 $x=0$，再求导，得 $f(0)=0$、$f'=f-1$，解得 $\boxed{f(x)=1-e^x}$；代入满足原式。
 
 ---
 
@@ -517,3 +310,51 @@ $$
 $$
 
 验证可得该曲线与弦 $AB$ 的纵坐标之差为 $6x(1-x)$，且弦 $BP$ 与曲线围成的面积为 $x^3$，符合题意。
+
+---
+
+29. 设 $\displaystyle f(x)=\int_1^x\frac{\ln(1+t)}t\,dt$，计算 $\displaystyle I=\int_0^1\frac{f(x)}{\sqrt x}\,dx$。
+
+在 $0\le x\le t\le1$ 上交换积分次序（$\ln(1+t)/t$ 有界，$x^{-1/2}$ 可积），再分部积分：
+
+$$
+I=-2\int_0^1\frac{\ln(1+t)}{\sqrt t}\,dt
+=-4\ln2+4\int_0^1\frac{\sqrt t}{1+t}\,dt.
+$$
+
+令 $t=u^2$，得 $I=-4\ln2+8[u-\arctan u]_0^1=\boxed{8-2\pi-4\ln2}$。
+
+---
+
+30. 计算 $\displaystyle I=\int_{1/2}^{3/2}\frac{dx}{\sqrt{|x-x^2|}}$。
+
+在 $x=1$ 处分段，两侧均令 $u=2x-1$：
+
+$$
+I=\int_0^1\frac{du}{\sqrt{1-u^2}}+\int_1^2\frac{du}{\sqrt{u^2-1}}
+=\frac{\pi}{2}+\ln(2+\sqrt3).
+$$
+
+---
+
+31. 求 $\displaystyle\lim_{x\to0}\frac{\int_0^x\!\left[\int_0^{u^2}\arctan(1+t)\,dt\right]du}{x(1-\cos x)}$。
+
+因 $x(1-\cos x)\sim x^3/2$，对换分母后的 $0/0$ 型极限两次用洛必达法则：
+
+$$
+\lim_{x\to0}\frac{\int_0^{x^2}\arctan(1+t)\,dt}{3x^2/2}
+=\lim_{x\to0}\frac{2x\arctan(1+x^2)}{3x}
+=\frac{\pi}{6}.
+$$
+
+---
+
+32. 设 $f$ 为非负连续函数，且 $\displaystyle f(x)\int_0^x f(x-t)\,dt=\sin^4x$，求 $f$ 在 $\displaystyle[0,\frac\pi2]$ 上的积分平均值。
+
+令 $F(x)=\int_0^x f(t)\,dt$。换元得 $FF'=\sin^4x$，故
+
+$$
+\frac{F(\pi/2)^2}{2}=\int_0^{\pi/2}\sin^4x\,dx=\frac{3\pi}{16}.
+$$
+
+因 $F(\pi/2)\ge0$，平均值为 $\displaystyle\frac{2}{\pi}F(\pi/2)=\boxed{\sqrt{\frac{3}{2\pi}}}$。
