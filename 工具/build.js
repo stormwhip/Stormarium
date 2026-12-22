@@ -85,6 +85,7 @@ const MIT1806_LEGACY_NAMES = [
 ];
 const NOTE_SLUGS = {
   '语文 I 戏剧部分复习作业': 'chinese1-drama-review',
+  '预科二上学期语文复习重点': 'prep2-chinese-review',
   '无机化学实验教材': 'inorganic-lab', '预科二化学笔记': 'prep2-chemistry', '预科一化学笔记': 'prep1-chemistry',
   '笔记格式说明': 'format-guide', '少年班生物实验讲义': 'biology-lab',
   '生物 I 笔记': 'biology-1', '预科二生物笔记': 'prep2-biology', '生物 II 笔记': 'biology-2',
@@ -842,7 +843,28 @@ function rewriteMarkdownAssets(mdText, mdDir, noteByAbs, hrefPrefix, noteCtx) {
     const href = String(rawHref).trim();
     if (!href) return null;
     if (/\s/.test(href)) return null;                          // 带空格的当作普通文字，不乱改
-    if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(href)) return null;   // http: https: mailto: data: ...
+    if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(href)) {
+      // 让下载版 Markdown 使用本站图片的公开直链，同时把图片正常打入静态发布包。
+      // 只登记当前笔记、同站点的已知图片目录；第三方图片保持原链接。
+      if (isImage && ctx && ctx.siteUrl) {
+        try {
+          const url = new URL(href);
+          const site = new URL(ctx.siteUrl);
+          const host = (value) => value.hostname.replace(/^www\./, '');
+          const base = '/' + [OUT_NOTE_IMG, ctx.subject, ctx.noteName].join('/') + '/';
+          const pathname = decodeSafe(url.pathname);
+          if (url.protocol === 'https:' && !url.port && !url.username && !url.password &&
+              host(url) === host(site) && pathname.startsWith(base)) {
+            const filename = pathname.slice(base.length);
+            if (/^[\w\u3400-\u9fff.-]+\.(?:png|jpe?g|webp|gif|svg|avif)$/i.test(filename) &&
+                !filename.startsWith('.')) {
+              return registerNoteImage(P(ctx.noteDir, NOTE_IMAGE_DIR, filename), ctx.subject, ctx.noteName, prefix);
+            }
+          }
+        } catch { /* 外部 URL 或不符合规则的地址保持原样 */ }
+      }
+      return null;
+    }
     if (href.startsWith('//') || href.startsWith('#')) return null;
 
     // 按扩展名再兜一层「这是图片」的判断（引用式图片定义 [id]: 图片/x.png 也要能进图片解析）
@@ -1606,6 +1628,7 @@ async function main() {
         noteDir: n.noteDir,
         subject: n.subject,
         noteName: n.noteName,
+        siteUrl: cfg.siteUrl,
       });
 
       let htmlTok = marked.parse(rewritten);
