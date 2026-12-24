@@ -119,9 +119,7 @@
       viewSwitch.addEventListener('click', function (ev) {
         var btn = ev.target.closest ? ev.target.closest('[data-view-btn]') : null;
         if (!btn) return;
-        var nextView = btn.getAttribute('data-view-btn') === 'pdf' ? 'pdf' : 'markdown';
-        applyView(nextView, true);
-        if (nextView === 'markdown' && window.restoreNoteReadingProgress) window.restoreNoteReadingProgress();
+        applyView(btn.getAttribute('data-view-btn') === 'pdf' ? 'pdf' : 'markdown', true);
       });
     } else if (noteRoot && pdfView && pdfWrap) {
       // PDF-only 笔记：直接加载
@@ -134,11 +132,7 @@
     // A fixed pixel destination becomes stale when lazy images above it load.
     // Keep the selected heading aligned on layout changes until the reader takes over.
     var navigationTarget = null;
-    var navigationProgress = null;
     var navigationFrame = 0;
-    var readingHeadings = body.querySelectorAll('h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]');
-    var readingProgressKey = 'stormarium:note-reading-progress:' + location.pathname;
-    var isSearchNavigation = new URLSearchParams(location.search).has('search');
     function navigationOffset() {
       var header = document.querySelector('.site-head');
       var crumb = document.querySelector('.note-breadcrumb');
@@ -156,26 +150,10 @@
       window.scrollTo(0, top);
       document.documentElement.style.scrollBehavior = previous;
     }
-    function readingSection(target) {
-      var index = -1;
-      for (var i = 0; i < readingHeadings.length; i++) {
-        if (readingHeadings[i] === target) { index = i; break; }
-      }
-      if (index < 0) return null;
-      var start = readingHeadings[index].getBoundingClientRect().top + window.pageYOffset;
-      var next = readingHeadings[index + 1];
-      var end = next
-        ? next.getBoundingClientRect().top + window.pageYOffset
-        : body.getBoundingClientRect().bottom + window.pageYOffset;
-      return { start: start, length: Math.max(1, end - start) };
-    }
     function alignNavigation() {
       navigationFrame = 0;
       if (!navigationTarget || !navigationTarget.isConnected) return;
-      var section = navigationProgress === null ? null : readingSection(navigationTarget);
-      var desired = section
-        ? section.start + section.length * navigationProgress - navigationOffset()
-        : navigationTarget.getBoundingClientRect().top + window.pageYOffset - navigationOffset();
+      var desired = navigationTarget.getBoundingClientRect().top + window.pageYOffset - navigationOffset();
       var maximum = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
       desired = Math.max(0, Math.min(maximum, desired));
       if (Math.abs(window.pageYOffset - desired) > 1) instantScroll(desired);
@@ -185,11 +163,10 @@
     }
     function stopNavigation() {
       navigationTarget = null;
-      navigationProgress = null;
       if (navigationFrame) cancelAnimationFrame(navigationFrame);
       navigationFrame = 0;
     }
-    function navigate(target, progress) {
+    function navigate(target) {
       if (!target || (target !== noteRoot && !body.contains(target))) return;
       stopNavigation();
       window.dispatchEvent(new Event('note:navigation'));
@@ -198,8 +175,6 @@
         if (parent.tagName === 'DETAILS') parent.open = true;
       }
       navigationTarget = target;
-      navigationProgress = typeof progress === 'number' && isFinite(progress)
-        ? Math.max(0, Math.min(1, progress)) : null;
       alignNavigation();
       target.setAttribute('tabindex', '-1');
       target.focus({ preventScroll: true });
@@ -260,63 +235,9 @@
       document.fonts.ready.then(scheduleNavigation);
       if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', scheduleNavigation);
     }
-    function saveReadingProgress() {
-      if (isSearchNavigation) return;
-      if (noteRoot && noteRoot.classList.contains('is-pdf-view')) return;
-      if (!body || window.pageYOffset < 1) {
-        try { localStorage.removeItem(readingProgressKey); } catch (e) { /* 私密窗口可能禁用本地存储。 */ }
-        return;
-      }
-      var offset = navigationOffset();
-      var position = window.pageYOffset + offset;
-      var progress = {
-        scroll: window.pageYOffset / Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
-      };
-      var heading = null;
-      for (var i = 0; i < readingHeadings.length; i++) {
-        var headingPosition = readingHeadings[i].getBoundingClientRect().top + window.pageYOffset;
-        if (headingPosition > position) break;
-        heading = readingHeadings[i];
-      }
-      var section = heading && readingSection(heading);
-      if (section) {
-        progress.id = heading.id;
-        progress.fraction = Math.max(0, Math.min(1, (position - section.start) / section.length));
-      }
-      try { localStorage.setItem(readingProgressKey, JSON.stringify(progress)); }
-      catch (e) { /* 私密窗口可能禁用本地存储。 */ }
-    }
-    function restoreReadingProgress() {
-      try {
-        var savedProgress = JSON.parse(localStorage.getItem(readingProgressKey) || 'null');
-        var savedHeading = savedProgress && savedProgress.id ? document.getElementById(savedProgress.id) : null;
-        if (savedHeading && body.contains(savedHeading)) navigate(savedHeading, savedProgress.fraction);
-        else if (savedProgress && typeof savedProgress.scroll === 'number' && savedProgress.scroll > 0) {
-          var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-          if (maxScroll > 0) instantScroll(Math.min(maxScroll, savedProgress.scroll * maxScroll));
-        }
-      } catch (e) { /* 无效进度或私密窗口忽略。 */ }
-    }
-    var progressTimer = 0;
-    window.addEventListener('scroll', function () {
-      if (progressTimer) clearTimeout(progressTimer);
-      progressTimer = setTimeout(function () {
-        progressTimer = 0;
-        saveReadingProgress();
-      }, 180);
-    }, { passive: true });
-    window.addEventListener('pagehide', function () {
-      if (progressTimer) clearTimeout(progressTimer);
-      progressTimer = 0;
-      saveReadingProgress();
-    });
     window.NoteNavigation = { navigate: navigate };
-    window.restoreNoteReadingProgress = restoreReadingProgress;
     window.dispatchEvent(new Event('note:ready'));
-    if (location.hash && !isSearchNavigation) navigate(hashTarget());
-    else if (mdView && !noteRoot.classList.contains('is-pdf-view') && !isSearchNavigation) {
-      restoreReadingProgress();
-    }
+    if (location.hash && !new URLSearchParams(location.search).has('search')) navigate(hashTarget());
 
     /* ---- 2. 代码块：语言角标 + 复制按钮 ---- */
     var blocks = body.querySelectorAll('pre');
