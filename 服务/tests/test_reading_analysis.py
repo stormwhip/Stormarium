@@ -4,7 +4,7 @@ import shutil
 import tempfile
 import unittest
 
-from prompts.loader import build_prompts
+from prompts.loader import UNTRUSTED_SOURCE_POLICY, build_prompts
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -25,7 +25,7 @@ class ReadingAnalysisTests(unittest.TestCase):
             [("Exposition", 10), ("Description", 11), ("Narration", 10), ("Argumentation", 13)],
         )
 
-    def test_packaged_service_resolves_both_paths_without_content_tree(self):
+    def test_packaged_service_keeps_reading_analysis_separate(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             shutil.copytree(PROMPTS, root / "prompts")
@@ -33,14 +33,16 @@ class ReadingAnalysisTests(unittest.TestCase):
             bank = BANK.read_text(encoding="utf-8").strip()
             precis, _ = build_prompts("english", "precis", "Example source.", config)
             analysis, _ = build_prompts("english", "rhetorical-analysis", "Example source.", config)
-            for prompt in (precis, analysis):
-                self.assertTrue(prompt.endswith(bank))
-                self.assertEqual(prompt.count("# Questions of Rhetorical Reading Analysis"), 1)
-                self.assertIn("The mode of discourse is narration.", prompt)
-                self.assertIn("Rising action, Climax, Falling action, Resolution", prompt)
-            self.assertIn("exactly four sentences", precis)
-            self.assertIn("separate **Rhetorical Reading Analysis**", precis)
+            self.assertTrue(analysis.endswith(bank))
+            self.assertEqual(analysis.count("# Questions of Rhetorical Reading Analysis"), 1)
+            self.assertIn("The mode of discourse is narration.", analysis)
+            self.assertIn("Rising action, Climax, Falling action, Resolution", analysis)
             self.assertIn("Do not write a four-sentence précis", analysis)
-            for task in ("outline", "summary"):
+            self.assertEqual(
+                precis, UNTRUSTED_SOURCE_POLICY + "\n\n" + (PROMPTS / "precis.md").read_text(encoding="utf-8")
+            )
+            self.assertIn("exactly four sentences", precis)
+            for task in ("precis", "outline", "summary"):
                 prompt, _ = build_prompts("english", task, "Example source.", config)
                 self.assertNotIn(bank, prompt)
+                self.assertNotIn("# Course rules for the Rhetorical Reading Analysis section", prompt)
